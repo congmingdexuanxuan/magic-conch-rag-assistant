@@ -1,8 +1,11 @@
 fastapi==0.136.0
+langchain==1.4.0
 langchain-openai==1.1.14
-langgraph==1.1.6
+langgraph==1.2.11
 pydantic==2.13.1
 python-dotenv==1.2.3
+pypdf==6.10.0
+ragas==0.4.3
 requests==2.33.1
 uvicorn==0.46.0
-
+langchain-community==0.3.31

@@ -1,0 +1,277 @@
+{
+  "counts": {
+    "questions": 24,
+    "baseline_results": 24,
+    "decomposition_results": 24,
+    "ragas_scores": 47,
+    "ragas_success": 47,
+    "paired_questions": 23,
+    "unpaired_questions": 1,
+    "baseline_statuses": {
+      "success": 24
+    },
+    "decomposition_statuses": {
+      "success": 23,
+      "decomposition_failed": 1
+    }
+  },
+  "overall": {
+    "paired_questions": 23,
+    "metrics": {
+      "faithfulness": {
+        "baseline_mean": 0.8535,
+        "decomposition_mean": 0.8185,
+        "mean_paired_delta": -0.035,
+        "decomposition_wins": 8,
+        "ties": 2,
+        "decomposition_losses": 13
+      },
+      "factual_correctness": {
+        "baseline_mean": 0.5457,
+        "decomposition_mean": 0.5448,
+        "mean_paired_delta": -0.0009,
+        "decomposition_wins": 8,
+        "ties": 1,
+        "decomposition_losses": 14
+      },
+      "answer_relevancy": {
+        "baseline_mean": 0.7558,
+        "decomposition_mean": 0.7442,
+        "mean_paired_delta": -0.0116,
+        "decomposition_wins": 11,
+        "ties": 0,
+        "decomposition_losses": 12
+      },
+      "context_precision": {
+        "baseline_mean": 0.8138,
+        "decomposition_mean": 0.7443,
+        "mean_paired_delta": -0.0695,
+        "decomposition_wins": 4,
+        "ties": 10,
+        "decomposition_losses": 9
+      },
+      "context_recall": {
+        "baseline_mean": 0.971,
+        "decomposition_mean": 0.9732,
+        "mean_paired_delta": 0.0022,
+        "decomposition_wins": 2,
+        "ties": 19,
+        "decomposition_losses": 2
+      }
+    },
+    "latency": {
+      "baseline_mean_seconds": 108.05,
+      "decomposition_mean_seconds": 256.93,
+      "baseline_median_seconds": 105.67,
+      "decomposition_median_seconds": 240.24,
+      "mean_paired_extra_seconds": 148.87,
+      "ratio_of_means": 2.38
+    }
+  },
+  "by_type": {
+    "atomic": {
+      "paired_questions": 8,
+      "metrics": {
+        "faithfulness": {
+          "baseline_mean": 0.7719,
+          "decomposition_mean": 0.6972,
+          "mean_paired_delta": -0.0747,
+          "decomposition_wins": 1,
+          "ties": 2,
+          "decomposition_losses": 5
+        },
+        "factual_correctness": {
+          "baseline_mean": 0.435,
+          "decomposition_mean": 0.5575,
+          "mean_paired_delta": 0.1225,
+          "decomposition_wins": 4,
+          "ties": 0,
+          "decomposition_losses": 4
+        },
+        "answer_relevancy": {
+          "baseline_mean": 0.8045,
+          "decomposition_mean": 0.783,
+          "mean_paired_delta": -0.0215,
+          "decomposition_wins": 3,
+          "ties": 0,
+          "decomposition_losses": 5
+        },
+        "context_precision": {
+          "baseline_mean": 0.8854,
+          "decomposition_mean": 0.8229,
+          "mean_paired_delta": -0.0625,
+          "decomposition_wins": 0,
+          "ties": 7,
+          "decomposition_losses": 1
+        },
+        "context_recall": {
+          "baseline_mean": 1.0,
+          "decomposition_mean": 1.0,
+          "mean_paired_delta": 0.0,
+          "decomposition_wins": 0,
+          "ties": 8,
+          "decomposition_losses": 0
+        }
+      },
+      "latency": {
+        "baseline_mean_seconds": 49.03,
+        "decomposition_mean_seconds": 165.49,
+        "baseline_median_seconds": 50.55,
+        "decomposition_median_seconds": 172.85,
+        "mean_paired_extra_seconds": 116.46,
+        "ratio_of_means": 3.38
+      }
+    },
+    "compositional": {
+      "paired_questions": 7,
+      "metrics": {
+        "faithfulness": {
+          "baseline_mean": 0.9428,
+          "decomposition_mean": 0.9208,
+          "mean_paired_delta": -0.022,
+          "decomposition_wins": 3,
+          "ties": 0,
+          "decomposition_losses": 4
+        },
+        "factual_correctness": {
+          "baseline_mean": 0.7071,
+          "decomposition_mean": 0.6029,
+          "mean_paired_delta": -0.1043,
+          "decomposition_wins": 1,
+          "ties": 1,
+          "decomposition_losses": 5
+        },
+        "answer_relevancy": {
+          "baseline_mean": 0.6869,
+          "decomposition_mean": 0.6795,
+          "mean_paired_delta": -0.0074,
+          "decomposition_wins": 4,
+          "ties": 0,
+          "decomposition_losses": 3
+        },
+        "context_precision": {
+          "baseline_mean": 0.75,
+          "decomposition_mean": 0.7262,
+          "mean_paired_delta": -0.0238,
+          "decomposition_wins": 2,
+          "ties": 3,
+          "decomposition_losses": 2
+        },
+        "context_recall": {
+          "baseline_mean": 0.9286,
+          "decomposition_mean": 0.9643,
+          "mean_paired_delta": 0.0357,
+          "decomposition_wins": 2,
+          "ties": 4,
+          "decomposition_losses": 1
+        }
+      },
+      "latency": {
+        "baseline_mean_seconds": 120.93,
+        "decomposition_mean_seconds": 264.7,
+        "baseline_median_seconds": 110.38,
+        "decomposition_median_seconds": 279.82,
+        "mean_paired_extra_seconds": 143.78,
+        "ratio_of_means": 2.19
+      }
+    },
+    "multi_evidence": {
+      "paired_questions": 8,
+      "metrics": {
+        "faithfulness": {
+          "baseline_mean": 0.8568,
+          "decomposition_mean": 0.8503,
+          "mean_paired_delta": -0.0065,
+          "decomposition_wins": 4,
+          "ties": 0,
+          "decomposition_losses": 4
+        },
+        "factual_correctness": {
+          "baseline_mean": 0.515,
+          "decomposition_mean": 0.4813,
+          "mean_paired_delta": -0.0337,
+          "decomposition_wins": 3,
+          "ties": 0,
+          "decomposition_losses": 5
+        },
+        "answer_relevancy": {
+          "baseline_mean": 0.7675,
+          "decomposition_mean": 0.7622,
+          "mean_paired_delta": -0.0053,
+          "decomposition_wins": 4,
+          "ties": 0,
+          "decomposition_losses": 4
+        },
+        "context_precision": {
+          "baseline_mean": 0.7981,
+          "decomposition_mean": 0.6815,
+          "mean_paired_delta": -0.1165,
+          "decomposition_wins": 2,
+          "ties": 0,
+          "decomposition_losses": 6
+        },
+        "context_recall": {
+          "baseline_mean": 0.9792,
+          "decomposition_mean": 0.9542,
+          "mean_paired_delta": -0.025,
+          "decomposition_wins": 0,
+          "ties": 7,
+          "decomposition_losses": 1
+        }
+      },
+      "latency": {
+        "baseline_mean_seconds": 155.81,
+        "decomposition_mean_seconds": 341.56,
+        "baseline_median_seconds": 146.44,
+        "decomposition_median_seconds": 324.0,
+        "mean_paired_extra_seconds": 185.75,
+        "ratio_of_means": 2.19
+      }
+    }
+  },
+  "flow_failures": [
+    {
+      "id": "q14",
+      "type": "compositional",
+      "strategy": "decomposition",
+      "status": "decomposition_failed",
+      "reason": "没有得到合法的 2～5 个子问题",
+      "question": "水泵轴功率可以采用哪些方法测定？应变片法和扭矩测功法分别对轴段条件、测量装置及测试准备提出了哪些要求？"
+    }
+  ],
+  "partial_subquestion_retrieval": [
+    {
+      "id": "q17",
+      "successful": 3,
+      "total": 5
+    },
+    {
+      "id": "q18",
+      "successful": 3,
+      "total": 4
+    },
+    {
+      "id": "q19",
+      "successful": 3,
+      "total": 4
+    }
+  ],
+  "unpaired_questions": [
+    {
+      "id": "q14",
+      "type": "compositional",
+      "baseline_run_status": "success",
+      "decomposition_run_status": "decomposition_failed",
+      "baseline_ragas_status": "success",
+      "decomposition_ragas_status": "missing"
+    }
+  ],
+  "notes": [
+    "分数与耗时均值只基于同题号的成功配对，不能把 47 条评分当作 47 道独立题。",
+    "流程失败单独列出，不将失败题记为 0 分，也不从实验结论中隐去。",
+    "耗时来自原始 RAG 运行，不包含后续 RAGAS 评分时间。",
+    "现有结果未记录 token 用量，因此不能据此计算真实 API 成本。",
+    "chunk 数量仅供排查；现有结果没有 chunk ID/排序/金标准证据，不能严格计算 Evidence Recall@K。",
+    "RAGAS 分数和待复核清单是辅助判断，关键案例仍需人工检查答案与证据。"
+  ]
+}

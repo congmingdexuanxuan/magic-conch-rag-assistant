@@ -26,6 +26,9 @@ Spring Boot backend
 - 将复杂问题拆解为 2～5 个可检索的子问题
 - 分别检索并保存每个子问题的 evidence，合并、去重后再评分与生成
 - 限制重试次数，避免检索改写流程无限循环
+- 提供 Baseline RAG 与 Question Decomposition RAG 的成对评估流程
+- 使用 RAGAS 评价忠实度、事实正确性、答案相关性、上下文精确率与召回率
+- 支持扫描 PDF 的 OCR、条款级切块、质量门禁及 RAGFlow 外部 chunk 导入
 
 ## 目录结构
 
@@ -33,7 +36,10 @@ Spring Boot backend
 .
 ├── frontend/   # Vue 3 + Vite + Element Plus
 ├── backend/    # Spring Boot 3 + MyBatis-Plus + MySQL
-└── agent/      # FastAPI + LangGraph + RAGFlow
+├── agent/      # FastAPI + LangGraph + RAGFlow
+│   ├── evaluation/  # RAG 对照实验、RAGAS 评分与结果分析
+│   └── ingestion/   # PDF OCR、结构化切块与 RAGFlow 导入
+└── docs/       # 实验设计、阶段结果与项目文档
 ```
 
 ## 本地运行
@@ -81,6 +87,20 @@ python agent_loop_test.py
 
 Agent 默认监听 `http://localhost:8000`，接口文档位于 `http://localhost:8000/docs`。
 
+### 4. 运行 RAG 评估
+
+`agent/evaluation/` 提供三个层次的实验工具：节点级拆解测试、拆解与检索集成测试，以及 Baseline/Decomposition 数据集对照实验。详细研究设计与阶段结果见 `docs/experiments/`。
+
+### 5. 自动准备知识库文档
+
+`agent/ingestion/` 提供独立的文档摄取流程：
+
+```text
+扫描 PDF → OCR → 条款级切块 → 完整性检查 → RAGFlow Embedding 与入库
+```
+
+该流程不会修改 Agent 的问答工作流。配置方式和运行命令见 `agent/ingestion/README.md`。
+
 ### 4. 启动前端
 
 ```powershell
@@ -100,4 +120,4 @@ npm run dev
 
 ## 当前状态
 
-复杂问题拆解功能已完成代码接入与基础节点测试。完整的真实链路仍需在 MySQL、RAGFlow、Agent、Spring Boot 和前端全部启动后进行端到端验证。
+复杂问题拆解已完成代码接入、节点测试、24 题对照实验和 RAGAS 阶段性评价。当前实验表明，固定对所有问题执行拆解并没有稳定优于 Baseline，后续将继续研究自适应路由、真实企业问题与多文档检索。自动化文档摄取流程已完成首版代码，尚需使用真实 OCR 凭据进行端到端验证。

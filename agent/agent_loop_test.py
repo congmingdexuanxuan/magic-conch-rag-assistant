@@ -50,6 +50,14 @@ llm = ChatOpenAI(
     model=llm_model
 )
 
+# 专门用于问题拆解。
+# temperature=0，使相同问题的拆解结果尽量保持稳定。
+decomposition_llm = ChatOpenAI(
+    api_key=llm_api_key,
+    base_url=llm_base_url,
+    model=llm_model,
+    temperature=0.0
+)
 
 # 从 .env 读取 RAGFlow 配置
 ragflow_api_key = os.getenv(
@@ -86,6 +94,7 @@ if not ragflow_url:
 #  定义子问题结构
 class SubEvidence(TypedDict):
     sub_question: str # 当前这份证据是为哪个子问题检索到的
+    retrieval_query: str # 实际发送给 RAGFlow 的带原问题背景的检索问题
     documents: str # 检索结果拼接成的完整文本
     chunks: List[str] # RAGFlow 返回的原始文本片段，用于后面去重
 
@@ -103,7 +112,20 @@ class AgentState(TypedDict):
     sub_evidences: List[SubEvidence] # 保存每个子问题及其独立检索结果，避免覆盖
     retrieved_chunks: List[str] # retrieve_node 单次检索返回的原始 chunk 文本列表
     merged_documents: str # 合并、去重后的证据，主要方便调试和观察
+    # 第一次拆解得到的候选问题，哪怕超过5个也先保留
+    sub_questions_draft: List[str]
 
+    # accepted：原样通过；repaired：经过修复；failed：审查失败
+    decomposition_status: Literal[
+        "not_run",
+        "draft",
+        "accepted",
+        "repaired",
+        "failed"
+    ]
+
+    # 保存拆解失败原因，方便实验分析
+    decomposition_issues: List[str]
 
 # ==========================================
 # 2. 定义节点
@@ -206,7 +228,7 @@ def retrieve_node(state: AgentState):
         }
 
     except Exception as e:
-        print(f"[检索工人] 哎呀，连接 RAGFlow 失败了：{e}\n")
+        print(f"[检索工人] 哎0呀，连接 RAGFlow 失败了：{e}\n")
         return {
             "documents": "未能连接到知识库。",
             # 请求失败时没有可用的 chunk
@@ -222,6 +244,13 @@ def retrieve_node(state: AgentState):
 def retrieve_subquestions_node(state: AgentState):
     # 取出拆解节点生成的所有子问题
     sub_questions = state.get("sub_questions", [])
+
+    # 保留用户最初的完整问题。
+    # 子问题负责聚焦检索目标，原问题负责提供方法、对象和场景等背景，
+    # 防止“如何等待稳定？”这类短问题因上下文丢失而发生检索漂移。
+    original_question = str(
+        state.get("question") or ""
+    ).strip()
 
     print(
         f"\n[多问题检索节点] 准备检索 "
@@ -264,6 +293,19 @@ def retrieve_subquestions_node(state: AgentState):
         )
         print(f"【{sub_question}】")
 
+        # 真正发送给 RAGFlow 的问题同时包含：
+        # 1. 用户原始问题中的完整背景；
+        # 2. 本轮只需要检索的一个子目标。
+        if original_question and original_question != sub_question:
+            retrieval_query = (
+                "原始问题背景（仅用于限定方法、对象和条件）："
+                f"{original_question}\n"
+                "当前检索重点（只检索这一项）："
+                f"{sub_question}"
+            )
+        else:
+            retrieval_query = sub_question
+
         # 为当前子问题创建一个临时 State
         #
         # **state 会复制原 State 中已有的内容，这个叫做字典解包；
@@ -271,13 +313,13 @@ def retrieve_subquestions_node(state: AgentState):
         temporary_state = {
             **state,
 
-            # 临时把 question 换成当前子问题，
+            # question 仍保存当前子问题本身，
             # 但不会修改真正 State 中的原始 question。
             "question": sub_question,
 
-            # 清空 queries，确保 retrieve_node 使用当前子问题，
-            # 而不是使用 rewrite_node 以前生成的检索词。
-            "queries": [],
+            # retrieve_node 会优先使用 queries[-1]，
+            # 因而实际检索的是“原题背景 + 当前检索重点”。
+            "queries": [retrieval_query],
 
             # 清空当前临时检索结果，避免和上一次资料混淆。
             "documents": "",
@@ -331,6 +373,7 @@ def retrieve_subquestions_node(state: AgentState):
         # 因为下一次检索会覆盖上一次的 documents。
         sub_evidences.append({
             "sub_question": sub_question,
+            "retrieval_query": retrieval_query,
             "documents": current_documents,
             "chunks": current_chunks
         })
@@ -579,8 +622,64 @@ def classify_question_node(state: AgentState):
 # ==========================================
 # 将复杂问题拆成 2～5 个独立子问题
 # ==========================================
+# ==========================================
+# 清洗大模型返回的子问题
+# ==========================================
+def parse_sub_questions(raw_result: str) -> List[str]:
+    sub_questions = []
+
+    for line in raw_result.splitlines():
+        cleaned_question = line.strip()
+
+        if not cleaned_question:
+            continue
+
+        # 删除 Markdown 项目符号
+        cleaned_question = re.sub(
+            r"^\s*[-*•]\s+",
+            "",
+            cleaned_question
+        )
+
+        # 删除 1.、2、（3）等列表序号。
+        # (?!\d) 可以防止把 2.5 MPa 中的 2. 错当成序号；
+        # 序号从1开始，可以防止把 0.8米 中的 0. 错删。
+        cleaned_question = re.sub(
+            r"^\s*(?:"
+            r"[1-9]\d*[．、)）]"
+            r"|[1-9]\d*\.(?!\d)"
+            r"|[（(][1-9]\d*[)）]"
+            r")\s*",
+            "",
+            cleaned_question
+        )
+
+        # 防止输出格式标题被当成问题
+        normalized = (
+            cleaned_question
+            .rstrip(":：")
+            .upper()
+        )
+
+        if normalized in {
+            "FINAL_QUESTIONS",
+            "QUESTIONS"
+        }:
+            continue
+
+        if (
+            cleaned_question
+            and cleaned_question not in sub_questions
+        ):
+            sub_questions.append(cleaned_question)
+
+    return sub_questions
+
+
+# ==========================================
+# 第一次拆解：只生成候选问题，不再因数量不合法而立即丢弃
+# ==========================================
 def decompose_question_node(state: AgentState):
-    # 永远从 question 中读取用户最初的原始问题
     original_question = state["question"]
 
     print(
@@ -589,109 +688,328 @@ def decompose_question_node(state: AgentState):
     )
 
     prompt = f"""
-            你是一个问题拆解助手。
-            
-            请把下面的复杂问题拆成 2～5 个适合知识库检索的子问题。
-            
-            拆解要求：
-            
-            1. 每个子问题只关注一个主要主题或比较维度；
-            2. 每个子问题必须能够独立理解；
-            3. 不要使用“它”“这个”“上述”等指代不明确的词；
-            4. 所有子问题合起来必须覆盖原始问题的全部要求；
-            5. 不要回答问题，只负责拆解；
-            6. 不要生成重复或含义高度相似的子问题；
-            7. 对于比较类问题，优先按照比较维度进行拆解，
-               并把需要比较的对象保留在同一个子问题中；
-            8. 最终必须输出 2～5 个子问题；
-            9. 如果自然拆解后超过 5 个，请合并相关的子问题，
-               但不能直接省略原始问题中的任何要求；
-            10. 每行只输出一个子问题；
-            11. 不要添加序号、标题、解释或其他内容。
-            
-            【原始问题】
-            
-            {original_question}
-            
-            请直接输出拆解后的子问题，每行一个。
-            """
+你是一个用于知识库检索的问题拆解器。
+你只负责拆解问题，不负责回答问题。
+
+请将原始问题拆成能够独立检索的子问题。
+
+生成子问题前，请区分：
+
+1. 全局上下文：
+   原问题中的方法、对象和应用场景。
+   只要子问题仍属于这个场景，就必须保留这些信息。
+
+2. 局部条件：
+   原问题中的数字、范围和限制条件。
+   只应放入它真正约束的子问题，
+   不得机械复制到无关问题中。
+
+3. 明确任务：
+   原问题明确要求查询的事项。
+
+拆解要求：
+
+1. 每个子问题脱离其他子问题后仍能独立检索；
+2. 所有子问题合起来覆盖原问题的全部明确任务；
+3. 只能使用原问题中已有的方法、对象、场景、条件和任务维度；
+4. 不得自行补充原问题没有的专业细节；
+5. 不得提前回答问题；
+6. 不得使用“该方法”“上述条件”等依赖上下文的表达；
+7. 每行只输出一个子问题，不要序号、标题或解释。
+
+【原始问题】
+{original_question}
+
+请直接输出候选子问题。
+"""
 
     try:
-        response = llm.invoke(prompt)
-
-        # 模型返回的原始文本
+        response = decomposition_llm.invoke(prompt)
         raw_result = response.content.strip()
 
         print(
-            f"[问题拆解节点] 模型原始返回：\n"
+            "[问题拆解节点] 模型原始返回：\n"
             f"{raw_result}"
         )
 
-        sub_questions = []
+        draft_questions = parse_sub_questions(
+            raw_result
+        )
 
-        # 按换行切开，让每一行成为一个候选子问题，因为上面prompt已经设置过了所以可以这样写
-        for line in raw_result.splitlines():
-            cleaned_question = line.strip()
+        print(
+            f"[问题拆解节点] 得到 "
+            f"{len(draft_questions)} 个候选子问题。"
+        )
 
-            # 即使模型不听要求加了“1.”“2、”“（3）”等序号，
-            # 也只删除真正位于行首的列表序号。
-            #
-            # 不使用 lstrip，是为了避免把“2020年……”中的年份误删。
-            cleaned_question = re.sub(
-                r"^\s*(?:\d+[.．、)）]|[（(]\d+[)）])\s*",
-                "",
-                cleaned_question
+        for index, question in enumerate(
+            draft_questions,
+            start=1
+        ):
+            print(f"  {index}. {question}")
+
+        return {
+            "sub_questions_draft": draft_questions,
+
+            # 正式问题先保持为空，等待审查节点确认
+            "sub_questions": [],
+
+            "decomposition_status": "draft",
+            "decomposition_issues": []
+        }
+
+    except Exception as error:
+        issue = (
+            f"初次拆解调用失败："
+            f"{type(error).__name__}: {error}"
+        )
+
+        print(f"[问题拆解节点] {issue}")
+
+        # 即使第一次调用失败，也允许审查节点再尝试生成一次
+        return {
+            "sub_questions_draft": [],
+            "sub_questions": [],
+            "decomposition_status": "draft",
+            "decomposition_issues": [issue]
+        }
+
+
+# ==========================================
+# 审查并按需修复一次拆解结果，检查第一次拆出来的子问题是否合格；必要时让 LLM 做一次最小修复，
+# 然后把最终可用于检索的 sub_questions 写回 State。
+# 这里主要是下面几种情况
+# 情况一：本来就是 2～5 个，补回丢失的背景；补回缺失的方法或对象；修复不独立的表达。
+# 情况二：本来不是 2～5 个弄成2～5 个
+# ==========================================
+def review_decomposition_node(state: AgentState):
+    # 用户原来的完整问题
+    original_question = state["question"]
+    # 第一次拆解得到的候选子问题，当然了可能会出现问题所以是draft
+    draft_questions = (
+        state.get("sub_questions_draft")
+        or []
+    )
+    # 这里就是吧列表当中的一个个问题给整理成比较自然的文本也就是给他弄成一段
+    if draft_questions:
+        draft_text = "\n".join(
+            f"{index}. {question}"
+            for index, question in enumerate(
+                draft_questions,
+                start=1
+            )
+        )
+    else:
+        draft_text = "（第一次拆解没有得到候选问题）"
+
+    # 注意：以下代码与上面的 if/else 平级，
+    # 不能放在 else 里面
+    draft_count = len(draft_questions)
+
+    if 2 <= draft_count <= 5:
+        count_rule = f"""
+        当前有 {draft_count} 个候选子问题，已经符合数量要求。
+
+        最终结果必须仍然是 {draft_count} 个，
+        并保持原来的任务顺序。
+
+        禁止合并、删除或增加问题。
+        你只能在单个问题内部补回缺失的方法、对象、场景或相关条件。
+        如果没有缺失，必须逐字保持原问题不变。
+        """
+    else:
+        count_rule = """
+        当前候选问题数量不符合2～5个的要求。
+
+        请在不遗漏任务的前提下整理成2～5个。
+        如果问题过多，只允许合并同一方法或同一对象下
+        关系紧密的要求维度，不得直接删除任务。
+        """
+
+
+    print(
+        "\n[拆解审查节点] 正在检查候选子问题……"
+    )
+
+    prompt = f"""
+    你是知识库检索中的问题拆解审查器。
+
+    你只负责审查和最小修复子问题：
+    不要回答原始问题，不要引入领域知识。
+
+    【原始问题】
+    {original_question}
+
+    【第一次拆解得到的候选子问题】
+    {draft_text}
+
+    【本题强制数量规则】
+    {count_rule}
+
+    请检查：
+
+    1. 所有问题合起来必须覆盖原问题的全部明确任务；
+    2. 每个问题必须保留独立检索所需的方法、对象和场景；
+    3. 数字、范围和限制条件，只能放进它真正约束的问题；
+    4. 不得把局部条件机械复制到所有问题；
+    5. 不得加入原问题没有的专业细节；
+    6. 不得存在意思重复的问题；
+    7. 不得使用“该方法”“上述条件”等依赖其他问题的表达；
+    8. 原问题明确列出的不同任务，在候选数量已经为2～5个时，
+       必须继续保持为不同问题，禁止为了简短而合并；
+    9. 如果候选问题已经合格，必须保持原文和顺序不变；
+    10. 如果需要修复，只做最小修改。
+
+    输出格式必须严格如下：
+
+    FINAL_QUESTIONS
+    第一个问题
+    第二个问题
+
+    不要输出序号、解释、判断过程或答案。
+    """
+
+    try:
+        response = decomposition_llm.invoke(prompt)
+        raw_result = response.content.strip()
+
+        print(
+            "[拆解审查节点] 模型原始返回：\n"
+            f"{raw_result}"
+        )
+
+        # 优先只读取 FINAL_QUESTIONS 后面的内容
+        raw_lines = raw_result.splitlines()
+        question_start = None
+
+        for index, line in enumerate(raw_lines):
+            normalized = (
+                line.strip()
+                .rstrip(":：")
+                .upper()
             )
 
-            # 跳过空行
-            if not cleaned_question:
-                continue
+            if normalized == "FINAL_QUESTIONS":
+                question_start = index + 1
+                break
 
-            # 避免保存完全相同的子问题
-            if cleaned_question not in sub_questions:
-                sub_questions.append(cleaned_question)
+        # 没有按照要求输出 FINAL_QUESTIONS，
+        # 不接受这次审查结果
+        if question_start is None:
+            issue = (
+                "审查器没有按照要求输出 "
+                "FINAL_QUESTIONS 标记"
+            )
 
-        # 合法的拆解结果必须包含 2～5 个子问题
-        # 不能直接使用 [:5] 截断，因为截断可能丢失原始问题中的要求
-        if len(sub_questions) < 2 or len(sub_questions) > 5:
+            # 初次拆解本身数量合法时，保留初次结果
+            if 2 <= draft_count <= 5:
+                print(
+                    "[拆解审查节点] 格式不正确，"
+                    "保留第一次拆解结果。\n"
+                )
+
+                return {
+                    "sub_questions": draft_questions,
+                    "decomposition_status": "accepted",
+                    "decomposition_issues": [issue]
+                }
+
             print(
-                f"[问题拆解节点] 得到了 "
-                f"{len(sub_questions)} 个子问题，"
-                f"不符合 2～5 个的要求，"
-                f"退回简单问题流程。\n"
+                "[拆解审查节点] 格式不正确，"
+                "且第一次拆解数量也不合法。\n"
             )
 
             return {
-                "question_type": "simple",
-                "sub_questions": []
+                "sub_questions": [],
+                "decomposition_status": "failed",
+                "decomposition_issues": [issue]
             }
 
-        print("[问题拆解节点] 最终子问题：")
+        question_text = "\n".join(
+            raw_lines[question_start:]
+        )
 
-        for index, sub_question in enumerate(
-            sub_questions,
+        final_questions = parse_sub_questions(
+            question_text
+        )
+
+        # 初次拆解已经是2～5个时，
+        # 审查器绝对不允许改变数量
+        if (
+            2 <= draft_count <= 5
+            and len(final_questions) != draft_count
+        ):
+            issue = (
+                "审查器试图把子问题数量从 "
+                f"{draft_count} 改成 "
+                f"{len(final_questions)}，"
+                "程序已拒绝该修改"
+            )
+
+            print(
+                "[拆解审查节点] 审查器错误改变了数量，"
+                "保留第一次拆解结果。\n"
+            )
+
+            return {
+                "sub_questions": draft_questions,
+                "decomposition_status": "accepted",
+                "decomposition_issues": [issue]
+            }
+
+        if not 2 <= len(final_questions) <= 5:
+            issue = (
+                "审查后的子问题数量为 "
+                f"{len(final_questions)}，"
+                "仍不符合2～5个的要求"
+            )
+
+            print(f"[拆解审查节点] 失败：{issue}\n")
+
+            return {
+                "sub_questions": [],
+                "decomposition_status": "failed",
+                "decomposition_issues": [issue]
+            }
+
+        if final_questions == draft_questions:
+            status = "accepted"
+            status_text = "原样通过"
+        else:
+            status = "repaired"
+            status_text = "已经修复"
+
+        print(
+            f"[拆解审查节点] {status_text}，"
+            f"最终得到 {len(final_questions)} 个子问题："
+        )
+
+        for index, question in enumerate(
+            final_questions,
             start=1
         ):
-            print(f"  {index}. {sub_question}")
+            print(f"  {index}. {question}")
 
         print()
 
         return {
-            "sub_questions": sub_questions
+            "sub_questions": final_questions,
+            "decomposition_status": status,
+            "decomposition_issues": []
         }
 
-    except Exception as e:
-        # 拆解失败时退回原来的简单问题流程
-        print(
-            f"[问题拆解节点] 拆解失败：{e}，"
-            f"退回简单问题流程。\n"
+    except Exception as error:
+        issue = (
+            f"拆解审查调用失败："
+            f"{type(error).__name__}: {error}"
         )
 
-        return {
-            "question_type": "simple",
-            "sub_questions": []
-        }
+        print(f"[拆解审查节点] {issue}\n")
 
+        return {
+            "sub_questions": [],
+            "decomposition_status": "failed",
+            "decomposition_issues": [issue]
+        }
 
 
 # 用来判断下一步怎么走
@@ -794,23 +1112,28 @@ def route_after_classification(state: AgentState):
 
 def route_after_decomposition(state: AgentState):
     """
-    拆解完成后的路线：
+    审查完成后的路线：
 
-    拆解成功，并且确实得到了子问题：
+    accepted / repaired，并且最终有2～5个子问题：
         -> retrieve_subquestions
 
-    拆解失败或子问题为空：
-        -> 退回原来的 retrieve
+    审查失败：
+        -> 普通 retrieve
     """
+    final_questions = (
+        state.get("sub_questions")
+        or []
+    )
+
     if (
         state.get("question_type") == "complex"
-        and state.get("sub_questions")
+        and state.get("decomposition_status")
+        in {"accepted", "repaired"}
+        and 2 <= len(final_questions) <= 5
     ):
         return "retrieve_subquestions"
 
     return "retrieve"
-
-
 def route_after_subquestion_retrieval(state: AgentState):
     """
     多子问题检索完成后的路线：
@@ -852,6 +1175,10 @@ workflow.add_node(
 workflow.add_node(
     "retrieve_subquestions",
     retrieve_subquestions_node
+)
+workflow.add_node(
+    "review_decomposition",
+    review_decomposition_node
 )
 
 workflow.add_node(
@@ -907,18 +1234,22 @@ workflow.add_conditional_edges(
 # 4. 拆解完成：多问题检索或退回原流程
 # ==========================================
 
-workflow.add_conditional_edges(
+# 初次拆解完成后，必须先经过一次审查
+workflow.add_edge(
     "decompose_question",
+    "review_decomposition"
+)
+
+# 审查通过后进入多子问题检索；
+# 审查失败则退回普通检索
+workflow.add_conditional_edges(
+    "review_decomposition",
     route_after_decomposition,
     {
-        # 拆解成功
         "retrieve_subquestions": "retrieve_subquestions",
-
-        # 拆解失败时退回原来的单问题检索
         "retrieve": "retrieve"
     }
 )
-
 
 # ==========================================
 # 5. 多子问题检索完成：合并资料或退回

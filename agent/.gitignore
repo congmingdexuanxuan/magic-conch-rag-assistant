@@ -23,3 +23,12 @@ __pycache__/
 # 日志
 *.log
 logs/
+
+# 文档导入产生的 OCR 原文、切块和断点文件
+ingestion/output/
+
+# 实验原始结果体积大，并包含完整检索片段；只保留精简评分与分析结果
+evaluation/results/*
+!evaluation/results/ragas_scores_v2.json
+!evaluation/results/analysis/
+!evaluation/results/analysis/**
