@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "fkb001",
+    "type": "compositional",
+    "question": "烘干后的E70××或更高级别低氢型焊条在大气中最长允许放置多久？超过该时限后应如何处理，最多可重新烘干几次？",
+    "reference_answer": "最长允许放置0.5 h。超过时限后，使用前应重新烘干；重新烘干次数不应超过2次。",
+    "required_evidence": [
+      "表10规定E70××或高于E70××焊条的最长放置时间为0.5 h",
+      "5.4.4规定超时应重新烘干，且重新烘干次数不超过2次"
+    ],
+    "source_file": "SL 36-2016.pdf",
+    "source_section": "5.4.4；表10",
+    "scope": "single_document",
+    "modality": "structured_table",
+    "difficulty": "medium",
+    "standard_no": ["SL 36-2016"],
+    "pdf_pages": {"SL 36-2016": [16]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [16], "source_sections": ["5.4.4", "表10"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb002",
+    "type": "atomic",
+    "question": "气体保护电弧焊现场风速超过多少时，必须采取防护措施后方可焊接？",
+    "reference_answer": "风速大于2 m/s时，必须采取防护措施后方可焊接。",
+    "required_evidence": ["6.1.2 b)规定气体保护电弧焊时风速大于2 m/s应采取防护措施"],
+    "source_file": "SL 36-2016.pdf",
+    "source_section": "6.1.2 b)",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SL 36-2016"],
+    "pdf_pages": {"SL 36-2016": [18]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [18], "source_sections": ["6.1.2 b)"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb003",
+    "type": "atomic",
+    "question": "对原本未规定预热的焊件，当焊件温度低于0 ℃时，焊前至少应预热到什么温度？",
+    "reference_answer": "应预热至20 ℃以上。",
+    "required_evidence": ["5.5.6规定低于0 ℃且未规定预热的焊件应预热至20 ℃以上"],
+    "source_file": "SL 36-2016.pdf",
+    "source_section": "5.5.6",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SL 36-2016"],
+    "pdf_pages": {"SL 36-2016": [17]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [17], "source_sections": ["5.5.6"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb004",
+    "type": "compositional",
+    "question": "焊件组对间隙超过规定值，但未超过较薄焊件厚度2倍或20 mm两者中的较小值时，允许采用什么处理方式？处理时必须满足哪些条件？",
+    "reference_answer": "允许采用堆焊处理达到规定间隙。不得填充异物；堆焊材料应与正式焊缝相同；有预热要求时，堆焊预热温度应与正式焊缝相同；堆焊后应修磨平整并保持原坡口形式；还应进行符合8.3.2和8.3.3的表面无损检测。",
+    "required_evidence": [
+      "可堆焊处理的上限是较薄焊件厚度2倍与20 mm中的较小值",
+      "不得填充异物且焊接材料和适用的预热温度应与正式焊缝相同",
+      "堆焊后应恢复坡口并进行规定的表面无损检测"
+    ],
+    "source_file": "SL 36-2016.pdf",
+    "source_section": "5.6.2 c)",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "medium",
+    "standard_no": ["SL 36-2016"],
+    "pdf_pages": {"SL 36-2016": [17]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [17], "source_sections": ["5.6.2 c)"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb005",
+    "type": "compositional",
+    "question": "同一条焊缝用两种或两种以上焊接方法完成并通过组合焊接工艺评定后，生产中能否只采用其中一种或几种方法？需要满足什么限制？",
+    "reference_answer": "可以。但所采用方法的焊接工艺因素必须保持不变，而且每种方法所对应的焊件厚度和熔敷金属厚度都必须处于该方法各自已评定的有效范围内。",
+    "required_evidence": [
+      "同一焊缝可采用多种方法进行组合焊接工艺评定",
+      "组合评定合格后可采用其中一种或几种方法",
+      "工艺因素不得改变且焊件厚度和熔敷金属厚度均须在各自评定范围内"
+    ],
+    "source_file": "SL 36-2016.pdf",
+    "source_section": "4.5.13",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "medium",
+    "standard_no": ["SL 36-2016"],
+    "pdf_pages": {"SL 36-2016": [14]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [14], "source_sections": ["4.5.13"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb006",
+    "type": "multi_evidence",
+    "question": "某一类焊缝为40 mm厚、抗拉强度650 MPa的低合金高强度结构钢焊缝，设计文件无另行规定，拟采用脉冲反射法超声检测。最早何时可检测？最低检测长度、检测等级和验收等级分别是什么？",
+    "reference_answer": "应在焊缝完成24 h后检测。由于抗拉强度不低于600 MPa，表15中“所有厚度”一类焊缝适用，脉冲反射法超声检测长度为焊缝全长的100%。检测等级按GB/T 11345的B级，显示特征按GB/T 29711判定，按GB/T 29712的2级验收合格。",
+    "required_evidence": [
+      "600～690 MPa低合金高强度结构钢焊缝应在完成24 h后进行无损检测",
+      "表15规定抗拉强度不低于600 MPa、所有厚度的一类焊缝脉冲反射法超声检测长度为100%",
+      "脉冲反射法超声采用B级检测且一类、二类焊缝按2级验收"
+    ],
+    "source_file": "SL 36-2016.pdf",
+    "source_section": "8.4.2；8.4.4；表15",
+    "scope": "single_document",
+    "modality": "hybrid",
+    "difficulty": "hard",
+    "standard_no": ["SL 36-2016"],
+    "pdf_pages": {"SL 36-2016": [22, 23]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [22, 23], "source_sections": ["8.4.2", "8.4.4", "表15"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb007",
+    "type": "multi_evidence",
+    "question": "一条抗拉强度650 MPa的低合金高强度结构钢焊缝，同一部位已经返工1次，现在拟进行第2次返工。审批、返工温度与热输入控制、后热、记录和最终检验分别有什么要求？",
+    "reference_answer": "第2次返工已超过同一部位“不宜超过1次”的限制，须经焊接技术负责人批准，并将返工情况记入产品质量档案。有预热要求时，局部返工预热温度应比原焊缝高20～30 ℃；返工热输入和道间温度应与原焊缝相同，并监控热输入、预热温度和道间温度，详细记录入档。返工后按原焊缝规定后热，并按原焊缝质量要求和无损检测方法进行100%检验。",
+    "required_evidence": [
+      "有预热要求时局部返工预热温度比原焊缝高20～30 ℃",
+      "抗拉强度不低于600 MPa焊缝返工须保持原热输入和道间温度并监控记录且按原规定后热",
+      "同一部位超过1次返工须批准并入档",
+      "返工接头须按原质量要求和原无损检测方法进行100%检验"
+    ],
+    "source_file": "SL 36-2016.pdf",
+    "source_section": "9.2.2 d)；9.2.4；9.2.5",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SL 36-2016"],
+    "pdf_pages": {"SL 36-2016": [23]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [23], "source_sections": ["9.2.2 d)", "9.2.4", "9.2.5"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb008",
+    "type": "atomic",
+    "question": "焊缝无损检测抽检发现超标缺欠后，补充检测长度至少是多少？补充检测仍不合格时应如何处理？",
+    "reference_answer": "应沿缺欠延伸方向或在可疑部位补充检测，长度不应小于200 mm；补充检测不合格时，应对整条焊缝做全长检测。",
+    "required_evidence": [
+      "补充检测长度不小于200 mm",
+      "补充检测不合格后对整条焊缝做全长检测"
+    ],
+    "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf",
+    "source_section": "4.5.4.5",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SL/T 582-2025"],
+    "pdf_pages": {"SL/T 582-2025": [16]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL/T 582-2025", "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf", "pdf_pages": [16], "source_sections": ["4.5.4.5"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb009",
+    "type": "atomic",
+    "question": "在不能损伤表面或钢材缺口敏感性高的情况下，焊缝残余应力应采用什么方法检测，并执行哪项标准？",
+    "reference_answer": "应采用X射线衍射法，并执行SL 547。",
+    "required_evidence": [
+      "不能损伤表面或缺口敏感性高时应采用X射线衍射法",
+      "X射线衍射法应符合SL 547"
+    ],
+    "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf",
+    "source_section": "4.5.5.2；4.5.5.3",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SL/T 582-2025"],
+    "pdf_pages": {"SL/T 582-2025": [16]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL/T 582-2025", "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf", "pdf_pages": [16], "source_sections": ["4.5.5.2", "4.5.5.3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb010",
+    "type": "atomic",
+    "question": "设备承载时监测焊缝缺欠扩展，应采用什么检测方法，并符合哪项标准？",
+    "reference_answer": "应采用声发射检测（AE），并符合SL 751。",
+    "required_evidence": [
+      "承载状态下缺欠扩展监测采用AE方法",
+      "声发射检测应符合SL 751"
+    ],
+    "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf",
+    "source_section": "4.5.4.3",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SL/T 582-2025"],
+    "pdf_pages": {"SL/T 582-2025": [16]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL/T 582-2025", "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf", "pdf_pages": [16], "source_sections": ["4.5.4.3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb011",
+    "type": "compositional",
+    "question": "外观检验在铁磁性材料焊缝上发现疑似裂纹，且没有更明确的方法规定时，是否应做表面无损检测？宜选择什么方法，执行哪些标准？",
+    "reference_answer": "应做表面无损检测。无明确规定时可选MT、PT或ET；铁磁性材料宜优先采用磁粉检测。MT应符合GB/T 26951和GB/T 26952。",
+    "required_evidence": [
+      "外观检验发现裂纹或疑似裂纹属于必须进行表面无损检测的情形",
+      "无明确规定时可选MT、PT或ET且铁磁性材料宜优先MT",
+      "MT对应GB/T 26951和GB/T 26952"
+    ],
+    "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf",
+    "source_section": "4.5.3.1 b)；4.5.3.3",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "medium",
+    "standard_no": ["SL/T 582-2025"],
+    "pdf_pages": {"SL/T 582-2025": [16]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL/T 582-2025", "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf", "pdf_pages": [16], "source_sections": ["4.5.3.1 b)", "4.5.3.3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb012",
+    "type": "compositional",
+    "question": "按表2进行焊接过程检验时，焊接环境、预热/道间/后热温度、热输入以及焊工执行工艺情况分别如何检测？",
+    "reference_answer": "环境用温度计、湿度计测温湿度，并用风速仪测风速；预热、道间和后热温度用红外测温仪或表面温度计检测；热输入用电流表、电压表、焊接速度表，或通过单根焊条施焊长度检测计算；焊工执行工艺情况采用现场巡视检查。",
+    "required_evidence": [
+      "焊接环境的温湿度和风速分别使用温湿度仪表及风速仪测量",
+      "预热、道间和后热温度使用红外测温仪或表面温度计",
+      "热输入的检测仪表或单根焊条施焊长度计算方法",
+      "焊工执行焊接工艺情况采用现场巡视"
+    ],
+    "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf",
+    "source_section": "4.5.1；表2",
+    "scope": "single_document",
+    "modality": "structured_table",
+    "difficulty": "medium",
+    "standard_no": ["SL/T 582-2025"],
+    "pdf_pages": {"SL/T 582-2025": [15]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL/T 582-2025", "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf", "pdf_pages": [15], "source_sections": ["4.5.1", "表2"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb013",
+    "type": "multi_evidence",
+    "question": "某焊缝返工后的复检数据已经符合质量指标。能否据此直接判定整台设备制造或安装质量合格？该次返工在检验记录和报告中还必须注明什么？",
+    "reference_answer": "复检数据合格只能使该所检项目判为合格，不能单凭这一项判定整台设备合格；只有所有检验检测项目均合格，设备制造或安装质量总结论才为合格。受托只检测部分项目的机构只能对所检项目作结论。记录和报告应注明返工复检信息，焊缝资料还应注明返修位置和返修次数。",
+    "required_evidence": [
+      "返工后重新检测的数据符合指标时该所检项目可判合格",
+      "设备总结论合格以所有项目合格为前提且部分项目检测机构只对所检项目作结论",
+      "记录和报告须注明返工复检信息以及焊缝返修位置和次数"
+    ],
+    "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf",
+    "source_section": "3.6.4；3.7.2；3.7.3",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SL/T 582-2025"],
+    "pdf_pages": {"SL/T 582-2025": [9, 10]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL/T 582-2025", "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf", "pdf_pages": [9, 10], "source_sections": ["3.6.4", "3.7.2", "3.7.3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb014",
+    "type": "multi_evidence",
+    "question": "对设备承载状态下的T形接头角焊缝，若既要进行焊缝超声检测，又要监测缺欠扩展，两项工作应分别采用什么依据？",
+    "reference_answer": "T形接头角焊缝的超声检测应符合SL 581；设备承载时的缺欠扩展监测应采用声发射检测（AE），并符合SL 751。",
+    "required_evidence": [
+      "T形接头角焊缝和组合焊缝的超声检测依据SL 581",
+      "承载状态下缺欠扩展采用AE并依据SL 751"
+    ],
+    "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf",
+    "source_section": "4.5.4.3；4.5.4.4",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SL/T 582-2025"],
+    "pdf_pages": {"SL/T 582-2025": [16]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL/T 582-2025", "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf", "pdf_pages": [16], "source_sections": ["4.5.4.3", "4.5.4.4"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb015",
+    "type": "multi_evidence",
+    "question": "厚浆型涂料涂膜厚度为500 μm时，针孔仪应选用多大的检测电压，并应如何处置检查发现的针孔？",
+    "reference_answer": "检测电压应为2.9 kV。厚浆型涂膜应使用针孔仪全面检查，发现针孔应及时处理。",
+    "required_evidence": [
+      "4.4.4要求厚浆型涂膜使用针孔仪全面检查并及时处理针孔",
+      "表4.4.4中500 μm对应2.9 kV"
+    ],
+    "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf",
+    "source_section": "4.4.4；表4.4.4",
+    "scope": "single_document",
+    "modality": "structured_table",
+    "difficulty": "medium",
+    "standard_no": ["SL 105-2007"],
+    "pdf_pages": {"SL 105-2007": [18]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 105-2007", "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf", "pdf_pages": [18], "source_sections": ["4.4.4", "表4.4.4"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb016",
+    "type": "atomic",
+    "question": "采用拉开法检验环氧类、聚氨酯类或氟碳涂料时，参考附着力指标是多少？",
+    "reference_answer": "附着力应不低于5.0 MPa。",
+    "required_evidence": ["表4.4.3将环氧类、聚氨酯类和氟碳涂料的参考附着力列为不低于5.0 MPa"],
+    "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf",
+    "source_section": "4.4.3；表4.4.3",
+    "scope": "single_document",
+    "modality": "structured_table",
+    "difficulty": "easy",
+    "standard_no": ["SL 105-2007"],
+    "pdf_pages": {"SL 105-2007": [17]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 105-2007", "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf", "pdf_pages": [17], "source_sections": ["4.4.3", "表4.4.3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb017",
+    "type": "atomic",
+    "question": "碳素钢或低合金钢水工金属结构处于含氧环境时，相对于铜/饱和硫酸铜参比电极应达到什么保护电位？",
+    "reference_answer": "应达到−0.85 V或更负；最大保护电位还应以不损坏表面涂层为前提。",
+    "required_evidence": ["6.2.1规定含氧环境的保护电位为−0.85 V或更负，并要求最大保护电位不得损坏涂层"],
+    "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf",
+    "source_section": "6.2.1",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SL 105-2007"],
+    "pdf_pages": {"SL 105-2007": [22]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 105-2007", "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf", "pdf_pages": [22], "source_sections": ["6.2.1"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb018",
+    "type": "compositional",
+    "question": "按表C-1，以无机富锌涂料为下层时，氯化橡胶涂料和氟碳涂料分别能否作为上层涂料？",
+    "reference_answer": "氯化橡胶涂料对应“○—可”；氟碳涂料对应“×—不可”。",
+    "required_evidence": [
+      "表头规定行表示下层涂料、列表示上层涂料",
+      "无机富锌涂料行与氯化橡胶涂料列交点为○，与氟碳涂料列交点为×",
+      "图例规定○为可、×为不可"
+    ],
+    "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf",
+    "source_section": "附录C；表C-1",
+    "scope": "single_document",
+    "modality": "visual",
+    "difficulty": "medium",
+    "standard_no": ["SL 105-2007"],
+    "pdf_pages": {"SL 105-2007": [29]},
+    "asset_refs": ["sl105-2007-siliconflow-v1::page-0029-table-01"],
+    "sources": [
+      {"standard_no": "SL 105-2007", "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf", "pdf_pages": [29], "source_sections": ["附录C", "表C-1"]}
+    ],
+    "verification": "source_pdf_and_visual_asset_checked"
+  },
+  {
+    "id": "fkb019",
+    "type": "compositional",
+    "question": "对设计使用年限15～20年的压力钢管内壁，表C-5方案2和方案3的推荐总厚度各是多少，哪一方案更厚？",
+    "reference_answer": "方案2为250+250=500 μm；方案3为125+400=525 μm。方案3比方案2厚25 μm。",
+    "required_evidence": [
+      "方案2的底层和面层推荐厚度均为250 μm",
+      "方案3的底层为125 μm、面层为400 μm",
+      "分别求和并比较得到500 μm、525 μm和25 μm差值"
+    ],
+    "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf",
+    "source_section": "附录C；表C-5",
+    "scope": "single_document",
+    "modality": "structured_table",
+    "difficulty": "medium",
+    "standard_no": ["SL 105-2007"],
+    "pdf_pages": {"SL 105-2007": [31]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 105-2007", "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf", "pdf_pages": [31], "source_sections": ["附录C", "表C-5"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb020",
+    "type": "multi_evidence",
+    "question": "一块20 m²平整涂装表面的设计干膜厚度为300 μm，涂装前表面粗糙度Rz为120 μm。最少应怎样取样，并满足什么厚度判定条件？",
+    "reference_answer": "每个1 dm²基准面测5次并取算术平均值作为一个局部厚度；20 m²平整表面至少取得6个局部厚度。至少85%的局部厚度应达到300 μm，其余任何局部厚度均不得低于255 μm。",
+    "required_evidence": [
+      "D.0.3规定Rz大于100 μm时一个局部厚度取5次测量的算术平均值",
+      "D.0.4规定平整表面每10 m²至少测3个局部厚度",
+      "4.4.2规定至少85%的局部厚度达到设计值且其余不得低于设计值的85%"
+    ],
+    "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf",
+    "source_section": "4.4.2；附录D D.0.3～D.0.4",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SL 105-2007"],
+    "pdf_pages": {"SL 105-2007": [17, 33]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 105-2007", "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf", "pdf_pages": [17, 33], "source_sections": ["4.4.2", "D.0.3", "D.0.4"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb021",
+    "type": "multi_evidence",
+    "question": "无涂层钢在静止淡水中的保护面积为100 m²，选取保护电流密度50 mA/m²、安全系数K=1.1；若单只牺牲阳极输出电流为0.5 A，结构总保护电流和理论阳极数量分别是多少？",
+    "reference_answer": "50 mA/m²等于0.05 A/m²；总保护电流I=1.1×0.05×100=5.5 A；理论阳极数量N=5.5/0.5=11只。",
+    "required_evidence": [
+      "表H.1.1给出静止淡水20～55 mA/m²的保护电流密度范围",
+      "式(H.1.3-1)和(H.1.3-2)规定总保护电流计算方法且K宜取1.1～1.2",
+      "式(H.2.2)规定阳极数量N=I/Ia"
+    ],
+    "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf",
+    "source_section": "附录H H.1.1、H.1.3、H.2.2",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SL 105-2007"],
+    "pdf_pages": {"SL 105-2007": [40, 42]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 105-2007", "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf", "pdf_pages": [40, 42], "source_sections": ["H.1.1", "H.1.3", "H.2.2"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb022",
+    "type": "atomic",
+    "question": "相邻管节的纵缝及同一管节内相邻纵缝，分别应满足什么间距要求？",
+    "reference_answer": "相邻管节纵缝距离应大于5倍板厚且不小于300 mm；同一管节内相邻纵缝间距不应小于500 mm。",
+    "required_evidence": ["6.2.3同时规定相邻管节纵缝和同一管节内相邻纵缝的间距"],
+    "source_file": "SLT 432-2024.pdf",
+    "source_section": "6.2.3",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SLT 432-2024"],
+    "pdf_pages": {"SLT 432-2024": [12]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 432-2024", "source_file": "SLT 432-2024.pdf", "pdf_pages": [12], "source_sections": ["6.2.3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb023",
+    "type": "atomic",
+    "question": "除另有规定外，钢管纵缝对口径向错边量的上限是什么？",
+    "reference_answer": "不得大于壁厚的10%，且不得大于2 mm，两项应同时满足。",
+    "required_evidence": ["6.3.3给出壁厚10%和2 mm的双重上限"],
+    "source_file": "SLT 432-2024.pdf",
+    "source_section": "6.3.3",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SLT 432-2024"],
+    "pdf_pages": {"SLT 432-2024": [14]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 432-2024", "source_file": "SLT 432-2024.pdf", "pdf_pages": [14], "source_sections": ["6.3.3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb024",
+    "type": "atomic",
+    "question": "压力钢管水压试验的最低水温要求是什么？",
+    "reference_answer": "水温应在5 ℃以上。",
+    "required_evidence": ["10.3.1规定水压试验水温应在5 ℃以上"],
+    "source_file": "SLT 432-2024.pdf",
+    "source_section": "10.3.1",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SLT 432-2024"],
+    "pdf_pages": {"SLT 432-2024": [29]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 432-2024", "source_file": "SLT 432-2024.pdf", "pdf_pages": [29], "source_sections": ["10.3.1"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb025",
+    "type": "compositional",
+    "question": "对公称对接焊厚度s=10 mm的对接焊缝，表13允许的一类、二类、三类焊缝表面气孔最大直径分别是多少？",
+    "reference_answer": "一类焊缝不允许表面气孔；二类为d≤0.2s且最大2 mm，代入后为2 mm；三类为d≤0.3s且最大3 mm，代入后为3 mm。",
+    "required_evidence": [
+      "表13第5项规定一类焊缝不允许表面气孔",
+      "二类对接焊缝为d≤0.2s且最大2 mm",
+      "三类对接焊缝为d≤0.3s且最大3 mm"
+    ],
+    "source_file": "SLT 432-2024.pdf",
+    "source_section": "8.3.2；表13第5项",
+    "scope": "single_document",
+    "modality": "visual",
+    "difficulty": "medium",
+    "standard_no": ["SLT 432-2024"],
+    "pdf_pages": {"SLT 432-2024": [23]},
+    "asset_refs": ["slt432-2024-siliconflow-v1::page-0023-visual-01"],
+    "sources": [
+      {"standard_no": "SLT 432-2024", "source_file": "SLT 432-2024.pdf", "pdf_pages": [23], "source_sections": ["8.3.2", "表13第5项"]}
+    ],
+    "verification": "source_pdf_and_visual_asset_checked"
+  },
+  {
+    "id": "fkb026",
+    "type": "compositional",
+    "question": "某非控轧钢板屈服强度为400 N/mm²、钢管D/t=35，是否满足表3直接冷卷或冷压条件？若仍采用冷卷或冷压，还需采取什么措施？",
+    "reference_answer": "不满足。400 N/mm²落入355<Re≤460 N/mm²区间，该区间要求D/t≥40，而实际为35。宜改用热卷或热压；若仍冷卷或冷压，应进行恢复性能热处理，且卷板或压弧方案须经试验研究和论证。",
+    "required_evidence": [
+      "表3规定355<Re≤460 N/mm²时D/t应不小于40",
+      "实际D/t为35所以不满足直接冷成形条件",
+      "6.2.12 d)规定低于表3时宜热卷或热压，采用冷卷或冷压后应恢复性能热处理并经试验论证"
+    ],
+    "source_file": "SLT 432-2024.pdf",
+    "source_section": "6.2.12 c)～d)；表3",
+    "scope": "single_document",
+    "modality": "structured_table",
+    "difficulty": "medium",
+    "standard_no": ["SLT 432-2024"],
+    "pdf_pages": {"SLT 432-2024": [13, 14]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 432-2024", "source_file": "SLT 432-2024.pdf", "pdf_pages": [13, 14], "source_sections": ["6.2.12 c)", "6.2.12 d)", "表3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb027",
+    "type": "multi_evidence",
+    "question": "设计文件无另行规定时，高强钢二类焊缝应采用哪些无损检测方法和检测比例？若抽检发现未熔合，应如何扩大检测？",
+    "reference_answer": "MT或PT检测15%，UT或PAUT检测100%，TOFD或RT复检20%；内部质量先用UT或PAUT检测，再用TOFD或RT复检。抽检发现未熔合时，应对整条焊缝进行检测。",
+    "required_evidence": [
+      "表14中高强钢二类焊缝的三组检测比例为15%、100%和20%",
+      "8.3.7规定先UT或PAUT再用TOFD或RT复检",
+      "8.3.12规定抽检发现裂纹、未熔合或未焊透时检测整条焊缝"
+    ],
+    "source_file": "SLT 432-2024.pdf",
+    "source_section": "8.3.7、8.3.9～8.3.12；表14",
+    "scope": "single_document",
+    "modality": "structured_table",
+    "difficulty": "hard",
+    "standard_no": ["SLT 432-2024"],
+    "pdf_pages": {"SLT 432-2024": [25, 26]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 432-2024", "source_file": "SLT 432-2024.pdf", "pdf_pages": [25, 26], "source_sections": ["8.3.7", "8.3.9", "8.3.10", "8.3.11", "8.3.12", "表14"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb028",
+    "type": "multi_evidence",
+    "question": "一段土壤环境中的回填压力钢管采用600 μm涂料涂层，施工时相对湿度为65%。其表面清洁度、粗糙度、预处理至涂装间隔及阴极保护应如何控制？",
+    "reference_answer": "表面清洁度不低于Sa 2½；Rz为100～150 μm；因相对湿度大于60%，预处理至涂装不得超过2 h；回填管宜施加牺牲阳极阴极保护，并与涂料保护联合使用，设计计算和保护电位按SL/T 105执行且不得损坏涂层。",
+    "required_evidence": [
+      "9.2.5规定涂料涂装基体清洁度不低于Sa 2½",
+      "9.2.6规定厚度大于500 μm时Rz为100～150 μm",
+      "9.3.2规定相对湿度大于60%或沿海环境时预处理至涂装间隔不超过2 h",
+      "9.4.1～9.4.4规定土壤回填管宜采用牺牲阳极并与涂料联合，设计与电位执行SL/T 105且不得损坏涂层"
+    ],
+    "source_file": "SLT 432-2024.pdf",
+    "source_section": "9.2.5～9.2.6、9.3.2、9.4.1～9.4.4",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SLT 432-2024"],
+    "pdf_pages": {"SLT 432-2024": [27, 28]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 432-2024", "source_file": "SLT 432-2024.pdf", "pdf_pages": [27, 28], "source_sections": ["9.2.5", "9.2.6", "9.3.2", "9.4.1", "9.4.2", "9.4.3", "9.4.4"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb029",
+    "type": "atomic",
+    "question": "用于启闭机安装测量的全站仪，其测角精度和测距精度最低应达到什么要求？量具和仪器还应满足什么计量条件？",
+    "reference_answer": "全站仪测角精度不应低于0.5″，测距精度不应低于1 mm+2D×10⁻⁶ mm，其中D为测量距离、单位为mm。量具和仪器应经计量检定机构检定合格，或校准后经评价合格，并处于有效期内。",
+    "required_evidence": ["6.3.2规定全站仪的两项精度指标以及量具和仪器的检定、校准与有效期要求"],
+    "source_file": "SLT381-2021.pdf",
+    "source_section": "6.3.2",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SLT 381-2021"],
+    "pdf_pages": {"SLT 381-2021": [14]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 381-2021", "source_file": "SLT381-2021.pdf", "pdf_pages": [14], "source_sections": ["6.3.2"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb030",
+    "type": "atomic",
+    "question": "高强度螺栓连接副的保管时间超过多久后，使用前必须重新做哪些试验？",
+    "reference_answer": "保管时间不应超过6个月。超过6个月后使用时，应重新进行扭矩系数和紧固轴力（预拉力）试验，检验合格后方可使用。",
+    "required_evidence": ["6.6.3.4规定6个月期限以及超期后的两项复验要求"],
+    "source_file": "SLT381-2021.pdf",
+    "source_section": "6.6.3.4",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SLT 381-2021"],
+    "pdf_pages": {"SLT 381-2021": [17]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 381-2021", "source_file": "SLT381-2021.pdf", "pdf_pages": [17], "source_sections": ["6.6.3.4"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb031",
+    "type": "atomic",
+    "question": "固定卷扬式启闭机荷载限制器的综合误差、90%和110%额定荷载时的保护动作分别应满足什么要求？事故闸门闭门时有何例外？",
+    "reference_answer": "综合误差不应大于5%。起升90%额定荷载时保护应准确可靠且灯光报警正常；起升110%额定荷载时保护应准确可靠、声光报警正常、电动机主电源断电并停机。快速闸门或事故闸门在事故闭门过程中，超载不受限制。",
+    "required_evidence": ["8.5.2.3规定误差限值、两级荷载保护动作以及事故闭门例外"],
+    "source_file": "SLT381-2021.pdf",
+    "source_section": "8.5.2.3",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SLT 381-2021"],
+    "pdf_pages": {"SLT 381-2021": [29]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 381-2021", "source_file": "SLT381-2021.pdf", "pdf_pages": [29], "source_sections": ["8.5.2.3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb032",
+    "type": "compositional",
+    "question": "按表14，一根自动挂脱梁的梁厚b=600 mm、梁宽B=12000 mm时，梁厚、梁宽、梁高以及下部左右吊耳孔中心线同轴度的允许偏差分别是多少？",
+    "reference_answer": "梁厚b大于500 mm，允许偏差为±4.0 mm；梁宽B处于10000<B≤15000 mm，允许偏差为±10.0 mm；梁高H允许偏差为±5.0 mm；下部左右吊耳孔中心线同轴度应不大于2.0 mm。",
+    "required_evidence": [
+      "表14按梁厚b是否大于500 mm分档",
+      "表14按梁宽B的区间分档且12000 mm落入10000<B≤15000 mm",
+      "表14给出梁高和下部左右吊耳孔中心线同轴度的允许偏差"
+    ],
+    "source_file": "SLT381-2021.pdf",
+    "source_section": "9.1.7；表14",
+    "scope": "single_document",
+    "modality": "visual",
+    "difficulty": "medium",
+    "standard_no": ["SLT 381-2021"],
+    "pdf_pages": {"SLT 381-2021": [31]},
+    "asset_refs": ["slt381-2021-siliconflow-v1::page-0031-table-01"],
+    "sources": [
+      {"standard_no": "SLT 381-2021", "source_file": "SLT381-2021.pdf", "pdf_pages": [31], "source_sections": ["9.1.7", "表14"]}
+    ],
+    "verification": "source_pdf_and_visual_asset_checked"
+  },
+  {
+    "id": "fkb033",
+    "type": "compositional",
+    "question": "启闭机静载试验和动载试验在荷载比例、保持或运行时间以及关键变形控制方面分别有什么核心要求？",
+    "reference_answer": "静载试验按额定荷载的75%、100%、125%逐级递增，低一级合格后再做高一级；荷载升至125%时吊离地面100～200 mm，停留不少于10 min且不得失稳，卸载后不得有永久变形；额定荷载下主梁跨中挠度不大于L/700，悬臂端挠度不大于L₂/350。动载试验以110%额定荷载反复起升、下降和停车，累计启动及运行不少于1 h，并使大、小车在全行程内分别往返运行。",
+    "required_evidence": [
+      "9.5.3规定静载试验的75%、100%、125%递增程序、离地高度和不少于10 min保持时间",
+      "9.5.3规定额定荷载下跨中和悬臂端挠度限值",
+      "9.5.4规定110%动载、累计不少于1 h以及大、小车全行程往返"
+    ],
+    "source_file": "SLT381-2021.pdf",
+    "source_section": "9.5.3～9.5.4",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "medium",
+    "standard_no": ["SLT 381-2021"],
+    "pdf_pages": {"SLT 381-2021": [36, 37]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 381-2021", "source_file": "SLT381-2021.pdf", "pdf_pages": [36, 37], "source_sections": ["9.5.3", "9.5.4"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb034",
+    "type": "multi_evidence",
+    "question": "一套8.8S级M24高强度大六角头螺栓连接副已保管7个月，安装时螺栓不能自由穿入原孔。若复验得到扭矩系数k=0.13，表4给出的施工预拉力Pc=195 kN，应如何处置连接副和螺栓孔，并计算初拧或复拧、终拧扭矩？",
+    "reference_answer": "连接副已超期，应重新进行扭矩系数和紧固轴力（预拉力）试验，合格后方可用。螺栓不能自由穿入时应铰孔，不得用气割或电焊扩孔；修整后的孔径不应大于1.2d，即28.8 mm，修整孔数量不应超过该节点孔数的25%，铰孔前应将周围螺栓拧紧。终拧扭矩T=kPcd=0.13×195×24=608.4 N·m，初拧和复拧约为其50%，即约304.2 N·m；初拧、复拧和终拧宜在1 d内完成。",
+    "required_evidence": [
+      "6.6.3.4规定超过6个月后需复验扭矩系数和紧固轴力",
+      "6.6.3.5规定自由穿入失败时的铰孔方法、1.2d孔径上限、25%数量上限和周围螺栓预紧要求",
+      "6.6.3.6及表4给出T=kPcd、初拧和复拧约为终拧50%以及1 d内完成要求"
+    ],
+    "source_file": "SLT381-2021.pdf",
+    "source_section": "6.6.3.4～6.6.3.6；表4",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SLT 381-2021"],
+    "pdf_pages": {"SLT 381-2021": [17]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 381-2021", "source_file": "SLT381-2021.pdf", "pdf_pages": [17], "source_sections": ["6.6.3.4", "6.6.3.5", "6.6.3.6", "表4"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb035",
+    "type": "multi_evidence",
+    "question": "一根自动挂脱梁的梁厚b=600 mm、梁宽B=12000 mm。结合表14和9.1.7，说明其主要组装允许偏差、出厂静平衡试验判据以及液压自动挂脱梁的密封防水要求。",
+    "reference_answer": "按表14，梁厚允许偏差为±4.0 mm，梁宽允许偏差为±10.0 mm。出厂静平衡试验时梁应吊离地面100 mm；竖直方向倾斜不大于梁高的1/1000且不大于3.0 mm，水平方向倾斜不大于梁宽的1/1500且不大于5.0 mm；用配重调整时配重必须固定牢靠。液压装置、各传感器和接线装置之间均应密封防水，电缆插座不得渗漏。",
+    "required_evidence": [
+      "表14按b=600 mm和B=12000 mm给出±4.0 mm与±10.0 mm允许偏差",
+      "9.1.7规定静平衡试验的吊离高度、两个方向倾斜限值和配重固定要求",
+      "9.1.7规定液压装置、传感器和接线装置密封防水且电缆插座不得渗漏"
+    ],
+    "source_file": "SLT381-2021.pdf",
+    "source_section": "9.1.7；表14",
+    "scope": "single_document",
+    "modality": "hybrid_visual_text",
+    "difficulty": "hard",
+    "standard_no": ["SLT 381-2021"],
+    "pdf_pages": {"SLT 381-2021": [30, 31]},
+    "asset_refs": ["slt381-2021-siliconflow-v1::page-0031-table-01"],
+    "sources": [
+      {"standard_no": "SLT 381-2021", "source_file": "SLT381-2021.pdf", "pdf_pages": [30, 31], "source_sections": ["9.1.7", "表14"]}
+    ],
+    "verification": "source_pdf_and_visual_asset_checked"
+  },
+  {
+    "id": "fkb036",
+    "type": "atomic",
+    "question": "泵站流量测量的不确定度上限是多少？",
+    "reference_answer": "流量测量的不确定度不应大于3.5%。",
+    "required_evidence": ["3.1.9明确规定流量测量不确定度不应大于3.5%"],
+    "source_file": "SLT 548-2025.pdf",
+    "source_section": "3.1.9",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SLT 548-2025"],
+    "pdf_pages": {"SLT 548-2025": [14]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 548-2025", "source_file": "SLT 548-2025.pdf", "pdf_pages": [14], "source_sections": ["3.1.9"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb037",
+    "type": "atomic",
+    "question": "采用超声波流量计测量时，每个测量工况的测试时间、读数数量和结果处理分别有什么要求？",
+    "reference_answer": "每个测量工况的测试时间不宜少于60 s，读数不宜少于10个，测量结果应采用各次读数的算术平均值。",
+    "required_evidence": ["3.3.8规定不少于60 s、不少于10个读数并取算术平均值"],
+    "source_file": "SLT 548-2025.pdf",
+    "source_section": "3.3.8",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SLT 548-2025"],
+    "pdf_pages": {"SLT 548-2025": [18]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 548-2025", "source_file": "SLT 548-2025.pdf", "pdf_pages": [18], "source_sections": ["3.3.8"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb038",
+    "type": "atomic",
+    "question": "水泵压力脉动测量中，传感器与测量系统的整体分辨率至少应达到什么要求？",
+    "reference_answer": "整体分辨率应小于1 kPa，或小于0.1 m水柱。",
+    "required_evidence": ["D.0.3规定传感器与测量系统的整体分辨率小于1 kPa或小于0.1 m水柱"],
+    "source_file": "SLT 548-2025.pdf",
+    "source_section": "附录D D.0.3",
+    "scope": "single_document",
+    "modality": "text",
+    "difficulty": "easy",
+    "standard_no": ["SLT 548-2025"],
+    "pdf_pages": {"SLT 548-2025": [66, 67]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 548-2025", "source_file": "SLT 548-2025.pdf", "pdf_pages": [66, 67], "source_sections": ["D.0.3"]}
+    ],
+    "verification": "source_pdf_checked"
+  },
+  {
+    "id": "fkb039",
+    "type": "compositional",
+    "question": "根据图B.4.1及B.4.1～B.4.2，测线I至V分别对应哪种测点法，各测点位于相对水深的什么位置？",
+    "reference_answer": "I为六点法：水面、0.2、0.4、0.6、0.8和渠底；II为五点法：水面、0.2、0.6、0.8和渠底；III为三点法：0.2、0.6、0.8；IV为二点法：0.2、0.8；V为一点法：0.6。",
+    "required_evidence": [
+      "图B.4.1显示I至V各测线的测点数量和相对位置",
+      "B.4.1列出一点、二点、三点、五点和六点法",
+      "B.4.2给出各测点法对应的相对水深位置"
+    ],
+    "source_file": "SLT 548-2025.pdf",
+    "source_section": "附录B B.4.1～B.4.2；图B.4.1",
+    "scope": "single_document",
+    "modality": "visual",
+    "difficulty": "medium",
+    "standard_no": ["SLT 548-2025"],
+    "pdf_pages": {"SLT 548-2025": [58, 59]},
+    "asset_refs": ["slt548-2025-siliconflow-v1::page-0058-visual-01"],
+    "sources": [
+      {"standard_no": "SLT 548-2025", "source_file": "SLT 548-2025.pdf", "pdf_pages": [58, 59], "source_sections": ["B.4.1", "B.4.2", "图B.4.1"]}
+    ],
+    "verification": "source_pdf_and_visual_asset_checked"
+  },
+  {
+    "id": "fkb040",
+    "type": "compositional",
+    "question": "根据图C.1.1，泵轴扭矩测量的4片应变片应怎样安装，并如何接入电桥四个桥臂？",
+    "reference_answer": "1、2号应变片组成一对，3、4号组成另一对，分别贴在泵轴相对两侧；各应变片与轴线成±45°方向。电桥中2号接左上桥臂、4号接右上桥臂、1号接左下桥臂、3号接右下桥臂；恒定电流或电压电源接电桥上下端，输出从左右端取出。",
+    "required_evidence": [
+      "图C.1.1的安装位置示意图显示两对应变片位于泵轴相对侧且方向为±45°",
+      "接线示意图标明1至4号应变片在四个桥臂中的位置",
+      "接线示意图标明电源端和输出端"
+    ],
+    "source_file": "SLT 548-2025.pdf",
+    "source_section": "附录C C.1.1；图C.1.1",
+    "scope": "single_document",
+    "modality": "visual",
+    "difficulty": "medium",
+    "standard_no": ["SLT 548-2025"],
+    "pdf_pages": {"SLT 548-2025": [62]},
+    "asset_refs": ["slt548-2025-siliconflow-v1::page-0062-visual-01"],
+    "sources": [
+      {"standard_no": "SLT 548-2025", "source_file": "SLT 548-2025.pdf", "pdf_pages": [62], "source_sections": ["C.1.1", "图C.1.1"]}
+    ],
+    "verification": "source_pdf_and_visual_asset_checked"
+  },
+  {
+    "id": "fkb041",
+    "type": "multi_evidence",
+    "question": "某异步电动机铭牌效率ηN=95%，负载率β约为60%。根据图C.3.2，分别估算100 kW及以上与100 kW以下电动机的效率修正系数kη和实际效率ηr，并比较两者。",
+    "reference_answer": "从图上估读，β约60%时，100 kW及以上电动机的kη约为98%～99%，故ηr=ηN×kη约为93%～94%；100 kW以下电动机的kη约为94%，故ηr约为89%。图读数允许约±1个百分点的误差，结论是相同负载率下较大功率电动机的修正后效率更高。",
+    "required_evidence": [
+      "图C.3.2分别给出100 kW及以上和100 kW以下电动机在β约60%时的kη曲线读数",
+      "C.3.2给出实际效率与铭牌效率、修正系数的关系",
+      "依据曲线估读结果完成两次乘法并比较"
+    ],
+    "source_file": "SLT 548-2025.pdf",
+    "source_section": "附录C C.3.2；图C.3.2",
+    "scope": "single_document",
+    "modality": "visual",
+    "difficulty": "hard",
+    "standard_no": ["SLT 548-2025"],
+    "pdf_pages": {"SLT 548-2025": [64, 65]},
+    "asset_refs": ["slt548-2025-siliconflow-v1::page-0065-visual-01"],
+    "sources": [
+      {"standard_no": "SLT 548-2025", "source_file": "SLT 548-2025.pdf", "pdf_pages": [64, 65], "source_sections": ["C.3.2", "图C.3.2"]}
+    ],
+    "verification": "source_pdf_and_visual_asset_checked_with_chart_tolerance"
+  },
+  {
+    "id": "fkb042",
+    "type": "multi_evidence",
+    "question": "结合图D.0.2和D.0.3，说明水泵压力脉动测量系统的信号链、参考信号接入位置，以及传感器安装和系统性能的关键要求。",
+    "reference_answer": "主信号链为传感器→信号处理→A/D转换→存储→数据处理→显示/打印输出，记录仪可接在相应输出支路；用于标定的参考信号在信号处理之前接入。传感器频率范围应覆盖被测压力脉动，量程应与被测压力相适应；系统整体分辨率小于1 kPa或0.1 m水柱，非线性误差不超过满量程的±1%。传感器安装头部应与测压孔内壁齐平，管路应排气并避免残留空气。",
+    "required_evidence": [
+      "图D.0.2显示从传感器到显示、打印和记录的信号链以及参考信号接入位置",
+      "D.0.3规定传感器频率范围、量程、整体分辨率和非线性要求",
+      "D.0.3规定传感器头部齐平及测量管路排气要求"
+    ],
+    "source_file": "SLT 548-2025.pdf",
+    "source_section": "附录D D.0.2～D.0.3；图D.0.2",
+    "scope": "single_document",
+    "modality": "hybrid_visual_text",
+    "difficulty": "hard",
+    "standard_no": ["SLT 548-2025"],
+    "pdf_pages": {"SLT 548-2025": [66, 67]},
+    "asset_refs": ["slt548-2025-siliconflow-v1::page-0066-visual-01"],
+    "sources": [
+      {"standard_no": "SLT 548-2025", "source_file": "SLT 548-2025.pdf", "pdf_pages": [66, 67], "source_sections": ["D.0.2", "D.0.3", "图D.0.2"]}
+    ],
+    "verification": "source_pdf_and_visual_asset_checked"
+  },
+  {
+    "id": "fkb043",
+    "type": "compositional",
+    "question": "对铁磁性材料焊缝，外观检查发现裂纹或疑似裂纹时，SL 36-2016与SL/T 582-2025在表面无损检测的触发、方法优先级、检测范围及验收依据上有何异同？",
+    "reference_answer": "两者都把裂纹或疑似裂纹作为表面无损检测触发条件。SL 36-2016规定实际发现裂纹时对该条焊缝做100%表面检测；铁磁性材料应采用MT，不能采用MT时才用PT；MT和PT线状显示均按相应标准1级验收。SL/T 582-2025则先服从设计文件、产品标准及SL 36；无明确规定时可选MT、PT或ET，铁磁性材料宜优先采用MT，并分别执行对应标准。因此SL 36对覆盖范围和方法顺序更具强制性，SL/T 582补充了ET并明确了适用层级。",
+    "required_evidence": [
+      "SL 36-2016第8.3.1～8.3.3规定触发条件、裂纹时100%检测、铁磁性材料MT顺序和1级验收",
+      "SL/T 582-2025第4.5.3.1～4.5.3.3规定设计文件和产品标准优先层级以及无明确规定时的MT、PT、ET选择",
+      "比较两份标准中强制性措辞、覆盖范围和方法扩展的差异"
+    ],
+    "source_file": "SL 36-2016.pdf；SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf",
+    "source_section": "SL 36-2016 8.3.1～8.3.3；SL/T 582-2025 4.5.3.1～4.5.3.3",
+    "scope": "cross_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SL 36-2016", "SL/T 582-2025"],
+    "pdf_pages": {"SL 36-2016": [22], "SL/T 582-2025": [16]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [22], "source_sections": ["8.3.1", "8.3.2", "8.3.3"]},
+      {"standard_no": "SL/T 582-2025", "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf", "pdf_pages": [16], "source_sections": ["4.5.3.1", "4.5.3.2", "4.5.3.3"]}
+    ],
+    "verification": "both_source_pdfs_checked"
+  },
+  {
+    "id": "fkb044",
+    "type": "multi_evidence",
+    "question": "比较SL 36-2016与SL/T 582-2025对焊缝内部无损检测方法范围及特殊场景处置的规定。脉冲反射法出现难以判断的波形、设备承载时监测缺欠扩展、以及T形接头角焊缝检测时，各应如何处理？",
+    "reference_answer": "SL 36-2016的基本内部检测路线是超声检测或射线检测；脉冲反射法出现不能准确判断的可疑波形时，可用射线或TOFD综合评定。脉冲反射法采用GB/T 11345的B级，显示按GB/T 29711判定并按GB/T 29712验收，一类和二类焊缝以2级合格；TOFD按NB/T 47013.10，验收等级由设计规定。SL/T 582-2025首先服从设计文件、产品标准及SL 36；无明确规定时列出UT、TOFD、PAUT和RT，并补充规定承载时缺欠扩展用AE、执行SL 751，T形接头角焊缝和组合焊缝的超声检测执行SL 581。",
+    "required_evidence": [
+      "SL 36-2016第8.4.3～8.4.4规定UT或RT、可疑波形的RT或TOFD复核以及检测和验收依据",
+      "SL/T 582-2025第4.5.4.1～4.5.4.4给出适用层级与UT、TOFD、PAUT、RT方法清单",
+      "SL/T 582-2025对承载状态AE监测及T形接头角焊缝检测作出专门规定"
+    ],
+    "source_file": "SL 36-2016.pdf；SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf",
+    "source_section": "SL 36-2016 8.4.3～8.4.4；SL/T 582-2025 4.5.4.1～4.5.4.4",
+    "scope": "cross_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SL 36-2016", "SL/T 582-2025"],
+    "pdf_pages": {"SL 36-2016": [22], "SL/T 582-2025": [16]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [22], "source_sections": ["8.4.3", "8.4.4"]},
+      {"standard_no": "SL/T 582-2025", "source_file": "SL-T582-2025  水工金属结构制造安装质量检验检测规程.pdf", "pdf_pages": [16], "source_sections": ["4.5.4.1", "4.5.4.2", "4.5.4.3", "4.5.4.4"]}
+    ],
+    "verification": "both_source_pdfs_checked"
+  },
+  {
+    "id": "fkb045",
+    "type": "compositional",
+    "question": "对400 μm和600 μm的压力钢管涂料涂层，SL/T 432-2024规定的表面粗糙度分别是多少？它们分别对应SL 105-2007中的哪类涂料粗糙度范围？",
+    "reference_answer": "400 μm涂层在SL/T 432-2024中取Rz=60～100 μm，对应SL 105-2007的厚浆型涂料范围；600 μm涂层取Rz=100～150 μm，对应SL 105-2007的超厚浆型涂料范围。",
+    "required_evidence": [
+      "SL/T 432-2024第9.2.6规定200～500 μm涂层取60～100 μm、超过500 μm取100～150 μm",
+      "SL 105-2007表3.2.2规定厚浆型为60～100 μm、超厚浆型为100～150 μm",
+      "将400 μm和600 μm分别映射到两份标准的对应区间"
+    ],
+    "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf；SLT 432-2024.pdf",
+    "source_section": "SL 105-2007表3.2.2；SL/T 432-2024第9.2.6",
+    "scope": "cross_document",
+    "modality": "structured_table",
+    "difficulty": "hard",
+    "standard_no": ["SL 105-2007", "SLT 432-2024"],
+    "pdf_pages": {"SL 105-2007": [13], "SLT 432-2024": [27]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 105-2007", "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf", "pdf_pages": [13], "source_sections": ["表3.2.2"]},
+      {"standard_no": "SLT 432-2024", "source_file": "SLT 432-2024.pdf", "pdf_pages": [27], "source_sections": ["9.2.6"]}
+    ],
+    "verification": "both_source_pdfs_checked"
+  },
+  {
+    "id": "fkb046",
+    "type": "multi_evidence",
+    "question": "SL 105-2007与SL/T 432-2024对涂装开工环境和表面预处理至涂装的最长间隔有何共同点与差异？",
+    "reference_answer": "两者都以空气相对湿度低于85%，或基体金属表面温度至少高于露点约3 ℃作为可施工条件。SL 105-2007要求潮湿或工业大气环境在2 h内涂装，晴天或湿度不大时最长8 h；SL/T 432-2024把界限量化为相对湿度不大于60%时不超过8 h，相对湿度大于60%或沿海环境时不超过2 h。",
+    "required_evidence": [
+      "SL 105-2007第4.3.2～4.3.3规定相对湿度或露点条件及潮湿、工业大气2 h和晴天、低湿8 h规则",
+      "SL/T 432-2024第9.3.1～9.3.2规定相同环境原则并以60%相对湿度和沿海环境划分8 h与2 h",
+      "归纳两份标准的共同施工门槛和间隔划分差异"
+    ],
+    "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf；SLT 432-2024.pdf",
+    "source_section": "SL 105-2007 4.3.2～4.3.3；SL/T 432-2024 9.3.1～9.3.2",
+    "scope": "cross_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SL 105-2007", "SLT 432-2024"],
+    "pdf_pages": {"SL 105-2007": [16], "SLT 432-2024": [27]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SL 105-2007", "source_file": "SL105-2007 水工金属结构防腐蚀规范.pdf", "pdf_pages": [16], "source_sections": ["4.3.2", "4.3.3"]},
+      {"standard_no": "SLT 432-2024", "source_file": "SLT 432-2024.pdf", "pdf_pages": [27], "source_sections": ["9.3.1", "9.3.2"]}
+    ],
+    "verification": "both_source_pdfs_checked"
+  },
+  {
+    "id": "fkb047",
+    "type": "compositional",
+    "question": "某项目既用全站仪进行启闭机安装测量，又用专用传感器开展泵站现场检测。结合SL/T 381-2021与SL/T 548-2025，说明两类仪器共同的计量要求，以及各自的专门技术要求。",
+    "reference_answer": "共同要求是仪器应经检定或校准并确认合格，且处于有效期内。全站仪的测角精度不应低于0.5″，测距精度不应低于1 mm+2D×10⁻⁶ mm。泵站检测仪器的准确度等级应符合标准相关要求；除另有规定外，正常测值应处于量程的30%～95%。专用仪器无法检定时，可采用实验室间比对、有证标准物质等方式校准。",
+    "required_evidence": [
+      "SL/T 381-2021第6.3.2规定仪器检定或校准、有效期及全站仪两项精度",
+      "SL/T 548-2025第2.1.3规定检测仪器准确度、30%～95%量程范围和专用仪器替代确认方式",
+      "综合两份规范的共同计量底线与各自专门要求"
+    ],
+    "source_file": "SLT381-2021.pdf；SLT 548-2025.pdf",
+    "source_section": "SL/T 381-2021 6.3.2；SL/T 548-2025 2.1.3",
+    "scope": "cross_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SLT 381-2021", "SLT 548-2025"],
+    "pdf_pages": {"SLT 381-2021": [14], "SLT 548-2025": [10]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 381-2021", "source_file": "SLT381-2021.pdf", "pdf_pages": [14], "source_sections": ["6.3.2"]},
+      {"standard_no": "SLT 548-2025", "source_file": "SLT 548-2025.pdf", "pdf_pages": [10], "source_sections": ["2.1.3"]}
+    ],
+    "verification": "both_source_pdfs_checked"
+  },
+  {
+    "id": "fkb048",
+    "type": "multi_evidence",
+    "question": "启闭机制造现场气温为−5 ℃、气体保护焊区域风速为3 m/s、涂装区域相对湿度为90%。在没有其他预热规定的前提下，焊接和涂装能否直接进行？应采取哪些措施后才可作业？",
+    "reference_answer": "均不能直接进行。气体保护焊区域风速3 m/s大于2 m/s，必须先采取挡风等防护措施；焊件温度低于0 ℃且无其他预热规定时，还应将焊件预热至20 ℃以上。涂装区域相对湿度90%超过85%，不满足涂装条件，应待环境湿度降到允许范围，或使基体金属表面温度高于露点3 ℃以上，并同时满足SL/T 381-2021对涂装环境的其他要求后再施工。启闭机焊接工艺及检验还应按SL 36-2016执行。",
+    "required_evidence": [
+      "SL/T 381-2021第6.4.3规定启闭机焊接工艺及检验执行SL 36-2016，第6.7.2.6规定涂装湿度或露点条件",
+      "SL 36-2016第6.1.2规定气体保护焊风速大于2 m/s时须采取防护措施",
+      "SL 36-2016第5.5.6规定低于0 ℃且无其他预热规定时预热至20 ℃以上",
+      "把三个现场条件分别与相应门槛比较并给出可执行的整改顺序"
+    ],
+    "source_file": "SLT381-2021.pdf；SL 36-2016.pdf",
+    "source_section": "SL/T 381-2021 6.4.3、6.7.2.6；SL 36-2016 5.5.6、6.1.2",
+    "scope": "cross_document",
+    "modality": "text",
+    "difficulty": "hard",
+    "standard_no": ["SLT 381-2021", "SL 36-2016"],
+    "pdf_pages": {"SLT 381-2021": [14, 18], "SL 36-2016": [17, 18]},
+    "asset_refs": [],
+    "sources": [
+      {"standard_no": "SLT 381-2021", "source_file": "SLT381-2021.pdf", "pdf_pages": [14, 18], "source_sections": ["6.4.3", "6.7.2.6"]},
+      {"standard_no": "SL 36-2016", "source_file": "SL 36-2016.pdf", "pdf_pages": [17, 18], "source_sections": ["5.5.6", "6.1.2"]}
+    ],
+    "verification": "both_source_pdfs_checked"
+  }
+]

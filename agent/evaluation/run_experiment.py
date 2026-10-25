@@ -32,7 +32,8 @@ import sys
 import time
 from collections import Counter
 from pathlib import Path
-
+import argparse
+import re
 
 # 当前 run_experiment.py 所在的 evaluation 目录
 EVALUATION_DIR = Path(__file__).resolve().parent
@@ -51,7 +52,8 @@ from agent_loop_test import (
     decompose_question_node,
     review_decomposition_node,
     retrieve_subquestions_node,
-    merge_evidence_node
+    merge_evidence_node,
+    visual_evidence_node,
 )
 
 # 测试问题文件的位置，这里只是拼接出了路径没有读取数据
@@ -87,14 +89,91 @@ ALLOWED_TYPES = {
     "multi_evidence"
 }
 
+
+BENCHMARK_METADATA_FIELDS = (
+    "scope",
+    "modality",
+    "difficulty",
+    "standard_no",
+    "pdf_pages",
+    "asset_refs",
+    "sources",
+    "verification",
+)
+
+def get_benchmark_metadata(test_case):
+    """
+    保留新评测题库中的分组和证据标注。
+
+    这些字段不会发送给 Agent，
+    只会在实验结束后保存到结果中。
+    """
+
+    return {
+        field_name: test_case[field_name]
+        for field_name in BENCHMARK_METADATA_FIELDS
+        if field_name in test_case
+    }
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="运行 Baseline 与 Decomposition 对照实验。"
+    )
+
+    parser.add_argument(
+        "--questions-file",
+        type=Path,
+        default=QUESTIONS_FILE,
+        help="问题集 JSON 文件路径。",
+    )
+
+    parser.add_argument(
+        "--run-name",
+        default="",
+        help="实验名称；自定义题库必须指定，用于隔离实验结果。",
+    )
+
+    parser.add_argument(
+        "--question-id",
+        action="append",
+        dest="question_ids",
+        default=[],
+        help="只运行指定题号，可以重复使用。",
+    )
+
+    parser.add_argument(
+        "--limit",
+        type=int,
+        help="筛选后只取前 N 道题。",
+    )
+
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="只检查题库和参数，不调用模型和 RAGFlow。",
+    )
+    parser.add_argument(
+        "--strategy",
+        choices=(
+            "baseline",
+            "decomposition",
+            "both",
+        ),
+        default="both",
+        help="选择要运行的实验策略。",
+    )
+
+    return parser.parse_args()
+
+
 # 把json数据加载进来
-def load_questions():
+def load_questions(file_path=QUESTIONS_FILE):
     """
     读取并检查 question.json。
     如果数据格式有问题，程序会直接指出是哪一道题。
     """
 
-    with open(QUESTIONS_FILE, "r", encoding="utf-8") as file:
+    with open(file_path, "r", encoding="utf-8") as file:
         questions = json.load(file)
 
     # 最外层必须是列表，因为里面保存了多道题，上面load那里并不能保证返回的是list
@@ -137,6 +216,7 @@ def load_questions():
 
     return questions
 
+
 # 在这个程序当中state只是一个普通的dict要和langgraph那里区分langgraph是一个更抽象的状态容器
 def build_initial_state(question):
     """
@@ -169,7 +249,12 @@ def build_initial_state(question):
         "decomposition_issues": [],
         "sub_evidences": [],
         "retrieved_chunks": [],
-        "merged_documents": ""
+        "merged_documents": "",
+
+        # 视觉检索与核验结果
+        "visual_requests": [],
+        "visual_evidences": [],
+        "visual_evidence_text": "",
     }
 
 def run_baseline(test_case):
@@ -226,12 +311,20 @@ def run_baseline(test_case):
         )
 
     else:
+
         status = "success"
         failure_reason = ""
 
-        # 只有检索到真实证据，才生成答案，因为原来的他会自己生成答案如果没有的话
+        # 子问题证据合并后，如果发现视觉资产，先核验原图。
+        if state.get("visual_requests"):
+            visual_result = visual_evidence_node(state)
+            state.update(visual_result)
+
+        # 根据文字证据和视觉核验证据回答原问题。
         generate_result = generate_node(state)
         state.update(generate_result)
+
+
 
     elapsed_seconds = time.perf_counter() - start_time
 
@@ -249,6 +342,7 @@ def run_baseline(test_case):
         "required_evidence": test_case["required_evidence"],
         "source_file": test_case["source_file"],
         "source_section": test_case["source_section"],
+        **get_benchmark_metadata(test_case),
 
         # Agent 实际检索到的内容
         "retrieved_chunks": retrieved_chunks,
@@ -256,6 +350,9 @@ def run_baseline(test_case):
             "documents",
             ""
         ),
+        "visual_requests": state.get("visual_requests") or [],
+        "visual_evidences": state.get("visual_evidences") or [],
+        "visual_evidence_text": state.get("visual_evidence_text", ""),
 
         # Agent 最终生成的答案
         "answer": state.get(
@@ -401,10 +498,14 @@ def run_decomposition(test_case):
             status = "success"
             failure_reason = ""
 
-            # 第五步：根据合并证据回答最初的原问题
+            # 子问题证据合并后，如果发现视觉资产，先核验原图。
+            if state.get("visual_requests"):
+                visual_result = visual_evidence_node(state)
+                state.update(visual_result)
+
+            # 根据文字证据和视觉核验证据回答原问题。
             generate_result = generate_node(state)
             state.update(generate_result)
-
     elapsed_seconds = time.perf_counter() - start_time
 
     result = {
@@ -420,7 +521,7 @@ def run_decomposition(test_case):
         "required_evidence": test_case["required_evidence"],
         "source_file": test_case["source_file"],
         "source_section": test_case["source_section"],
-
+        **get_benchmark_metadata(test_case),
         # 拆解过程
         "draft_sub_questions": draft_sub_questions,
         "sub_questions": sub_questions,
@@ -439,14 +540,16 @@ def run_decomposition(test_case):
         # 检索和合并结果
         "retrieved_chunks": retrieved_chunks,
         "merged_documents": state.get(
-            "documents",
+            "merged_documents",
             ""
         ),
         "documents": state.get(
             "documents",
             ""
         ),
-
+        "visual_requests": state.get("visual_requests") or [],
+        "visual_evidences": state.get("visual_evidences") or [],
+        "visual_evidence_text": state.get("visual_evidence_text", ""),
         # 最终答案和耗时
         "answer": state.get(
             "answer",
@@ -490,7 +593,7 @@ def save_results(file_path, results):
     避免程序恰好在写文件时中断导致文件损坏。
     """
 
-    RESULTS_DIR.mkdir(
+    file_path.parent.mkdir(
         parents=True,
         exist_ok=True
     )
@@ -568,6 +671,7 @@ def build_runtime_error_result(
         "source_section": (
             test_case["source_section"]
         ),
+        **get_benchmark_metadata(test_case),
         "retrieved_chunks": [],
         "documents": "",
         "answer": "",
@@ -576,8 +680,96 @@ def build_runtime_error_result(
 
 
 def main():
+    args = parse_args()
+
+    questions_file = args.questions_file.expanduser().resolve()
+    default_questions_file = QUESTIONS_FILE.resolve()
+
+    if not questions_file.is_file():
+        raise FileNotFoundError(
+            f"找不到问题集文件：{questions_file}"
+        )
+
+    if questions_file != default_questions_file:
+        if not args.run_name:
+            raise ValueError(
+                "使用自定义题库时必须指定 --run-name，"
+                "避免和旧实验结果混在一起。"
+            )
+
+    if args.run_name:
+        if (
+            args.run_name in {".", ".."}
+            or not re.fullmatch(
+                r"[A-Za-z0-9._-]+",
+                args.run_name,
+            )
+        ):
+            raise ValueError(
+                "run-name 只能包含英文字母、数字、"
+                "点、下划线和短横线。"
+            )
+
+        current_results_dir = (
+            RESULTS_DIR / args.run_name
+        )
+        baseline_results_file = (
+            current_results_dir
+            / "baseline_results.json"
+        )
+        decomposition_results_file = (
+            current_results_dir
+            / "decomposition_results_v2.json"
+        )
+    else:
+        baseline_results_file = (
+            BASELINE_RESULTS_FILE
+        )
+        decomposition_results_file = (
+            DECOMPOSITION_RESULTS_FILE
+        )
+
     # 把问题导入
-    questions = load_questions()
+    questions = load_questions(questions_file)
+
+    # 按题号筛选，保持题库原有顺序。
+    if args.question_ids:
+        requested_ids = set(args.question_ids)
+        available_ids = {
+            item["id"]
+            for item in questions
+        }
+
+        unknown_ids = sorted(
+            requested_ids - available_ids
+        )
+
+        if unknown_ids:
+            raise ValueError(
+                "问题集中不存在这些题号："
+                + ", ".join(unknown_ids)
+            )
+
+        questions = [
+            item
+            for item in questions
+            if item["id"] in requested_ids
+        ]
+
+    # 限制本次运行数量。
+    if args.limit is not None:
+        if args.limit <= 0:
+            raise ValueError(
+                "--limit 必须大于 0"
+            )
+
+        questions = questions[:args.limit]
+
+    if not questions:
+        raise ValueError(
+            "筛选后没有可运行的问题"
+        )
+
     # 这里Counter用来当作计数器计算atomic和compositional还有multi_evidence的数量
     type_counts = Counter(
         item["type"] for item in questions
@@ -592,13 +784,30 @@ def main():
             f"{type_counts[question_type]} 道"
         )
 
+    print(f"问题集：{questions_file}")
+    print(
+        "Baseline 结果："
+        f"{baseline_results_file}"
+    )
+    print(
+        "Decomposition 结果："
+        f"{decomposition_results_file}"
+    )
+
+    if args.dry_run:
+        print(
+            "dry-run 检查完成，"
+            "没有调用模型、RAGFlow，也没有写入结果。"
+        )
+        return
+
     # 读取以前已经保存的结果，如果是第一次运行文件还不存在的话就是返回一个空list
     baseline_results = load_existing_results(
-        BASELINE_RESULTS_FILE
+        baseline_results_file
     )
 
     decomposition_results = load_existing_results(
-        DECOMPOSITION_RESULTS_FILE
+        decomposition_results_file
     )
 
     # runtime_error 代表上次没有正常完成，
@@ -631,7 +840,15 @@ def main():
         print("#" * 70)
 
         # 普通RAG已经运行过的问题跳过
-        if question_id in completed_baseline_ids:
+        if args.strategy not in {
+            "baseline",
+            "both",
+        }:
+            print(
+                f"[跳过] 本次未选择 Baseline。"
+            )
+
+        elif question_id in completed_baseline_ids:
             print(
                 f"[跳过] {question_id} 的 "
                 f"Baseline 已经完成。"
@@ -663,7 +880,7 @@ def main():
             )
 
             save_results(
-                BASELINE_RESULTS_FILE,
+                baseline_results_file,
                 baseline_results
             )
 
@@ -683,7 +900,16 @@ def main():
         # =====================================
         # 运行问题拆解 RAG
         # =====================================
-        if (
+        if args.strategy not in {
+            "decomposition",
+            "both",
+        }:
+            print(
+                "[跳过] 本次未选择 "
+                "Decomposition。"
+            )
+
+        elif (
             question_id
             in completed_decomposition_ids
         ):
@@ -718,7 +944,7 @@ def main():
             )
 
             save_results(
-                DECOMPOSITION_RESULTS_FILE,
+                decomposition_results_file,
                 decomposition_results
             )
 
@@ -759,11 +985,11 @@ def main():
     )
     print(
         "Baseline 结果：",
-        BASELINE_RESULTS_FILE
+        baseline_results_file
     )
     print(
         "Decomposition v2 结果：",
-        DECOMPOSITION_RESULTS_FILE
+        decomposition_results_file
     )
 
 

@@ -1,0 +1,55 @@
+{
+  "audit_name": "water_standards_full_kb_v2_coverage_audit",
+  "created_date": "2026-10-10",
+  "benchmark_file": "evaluation/question_full_kb_v2.json",
+  "purpose": "记录原始标准中存在、但当前OCR与切块语料未完整覆盖的已确认缺口；这些题不计入主能力分数，先用于数据完整性回归。",
+  "summary": {
+    "confirmed_issues": 1,
+    "blocking_for_main_benchmark": false,
+    "requires_ingestion_repair": true
+  },
+  "issues": [
+    {
+      "issue_id": "coverage-gap-sl36-8.4.5-8.4.6",
+      "status": "confirmed",
+      "severity": "high",
+      "stage": "ocr_omission",
+      "standard_no": "SL 36-2016",
+      "source_file": "SL 36-2016.pdf",
+      "pdf_pages": [23],
+      "missing_clause_ids": ["8.4.5", "8.4.6"],
+      "source_verification": "已直接核对原始PDF第23页，两个条款确实存在。",
+      "expected_content_summary": [
+        "8.4.5：射线检测执行GB/T 3323，射线透照技术等级为B级；一类焊缝不低于Ⅱ级合格，二类焊缝不低于Ⅲ级合格。",
+        "8.4.6：局部发现裂纹、未熔合或不允许的未焊透时，应检测整条焊缝；发现其他不允许缺陷时，沿延伸方向或可疑部位补充检测至少200 mm，补充检测仍不合格时检测整条焊缝。"
+      ],
+      "processed_output_evidence": {
+        "canonical_markdown": "ingestion/output/sl36-2016-siliconflow-v1/canonical.md",
+        "chunks_file": "ingestion/output/sl36-2016-siliconflow-v1/chunks.json",
+        "quality_report": "ingestion/output/sl36-2016-siliconflow-v1/quality_report.json",
+        "exact_clause_chunks_found": 0,
+        "note": "语料中仅在B.1.5出现对8.4.5的交叉引用，不存在8.4.5或8.4.6本条正文。",
+        "automatic_gate_passed": true,
+        "missing_clause_ids_after_chunking": []
+      },
+      "root_cause": "第23页OCR结果在表15后直接跳到第9章，导致8.4.5和8.4.6未进入canonical.md；因此不是已有OCR正文在切块时丢失，而是更早的页面OCR遗漏。现有质量门禁只比较OCR已识别条款与切块条款，无法发现原PDF中从未进入OCR结果的条款。",
+      "remediation": [
+        "为SL 36-2016第23页增加人工覆盖Markdown，补入8.4.5和8.4.6准确正文。",
+        "重新执行prepare并确认canonical.md与chunks.json中均出现两个精确条款ID。",
+        "增加基于目录、条款序列连续性或原PDF文本层的覆盖检查，使门禁能够发现OCR源头遗漏。",
+        "修复并重新上传后，再将本审计题加入正式回归集。"
+      ],
+      "regression_question": {
+        "id": "audit-sl36-001",
+        "type": "multi_evidence",
+        "question": "SL 36-2016对射线检测的技术等级和一、二类焊缝验收等级有何要求？内部无损检测发现局部裂纹、未熔合、不允许的未焊透或其他不允许缺陷时，应如何扩检？",
+        "reference_answer": "射线检测执行GB/T 3323，射线透照技术等级为B级；一类焊缝不低于Ⅱ级合格，二类焊缝不低于Ⅲ级合格。局部发现裂纹、未熔合或不允许的未焊透时，应检测整条焊缝；发现其他不允许缺陷时，应沿其延伸方向或可疑部位补充检测至少200 mm，补充检测不合格时检测整条焊缝。",
+        "required_evidence": [
+          "8.4.5规定RT标准、B级透照技术及一类Ⅱ级、二类Ⅲ级验收下限",
+          "8.4.6规定严重缺陷直接全长扩检，其他不允许缺陷补充至少200 mm且失败后全长扩检"
+        ],
+        "eligible_for_scored_run": false
+      }
+    }
+  ]
+}

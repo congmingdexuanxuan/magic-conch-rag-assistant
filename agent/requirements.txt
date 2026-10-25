@@ -9,3 +9,5 @@ ragas==0.4.3
 requests==2.33.1
 uvicorn==0.46.0
 langchain-community==0.3.31
+PyMuPDF==1.28.2
+Pillow==12.3.0
