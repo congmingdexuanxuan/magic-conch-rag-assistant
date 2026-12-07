@@ -60,8 +60,6 @@ Spring Boot 后端
 │   ├── ingestion/           # OCR、切块、视觉目录和 RAGFlow 导入
 │   ├── vision/              # 本地资产定位、VLM 调用和证据核验
 │   └── evaluation/          # 题库、对照实验、评分与局部测试
-├── evaluation/
-│   └── README.md            # 历史 24 题阶段报告，不是当前实验执行入口
 └── docs/
     └── experiments/         # 实验说明与历史报告
 ```
@@ -287,5 +285,5 @@ npm run dev
 
 以下文档保留旧阶段的实验设计和结果，不应与本页的最新 48 题实验混为一谈：
 
-- [历史 24 题阶段报告](evaluation/README.md)
-- [早期问题拆解实验记录](docs/experiments/question_decomposition_rag_evaluation.md)
+- [历史 24 题阶段报告](docs/experiments/question_decomposition_rag_evaluation.md)
+- [GEPA 拆解优化复盘](docs/experiments/gepa_decomposition_retrospective.md)（独立实验，不替换正式问答的提示词）
