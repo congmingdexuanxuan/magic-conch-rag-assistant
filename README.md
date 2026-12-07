@@ -222,7 +222,15 @@ if (-not (Test-Path -LiteralPath ".env")) {
 
 ## 前后端运行说明
 
-前后端分别使用新的终端，从仓库根目录操作。
+### Windows 一键启动（IntelliJ IDEA）
+
+1. 在 IDEA 打开本仓库根目录，启用 Shell Script 插件，在运行配置中选 **启动前后端**，点击绿色 Run。若系统不在 `C:\Windows`，在该配置里将解释器路径改为本机的 Windows PowerShell 路径。
+2. 首次运行前安装 JDK 17+ 和 Node.js/npm，必要时在运行配置的环境变量中设置 `JAVA_HOME`，并在 `frontend` 手动执行 `npm ci`。手动配置并启动 MySQL，再为当前数据库执行下文的一次性迁移。Python Agent 和它所需的 RAGFlow/Docker 仍分别手动启动；Agent 未监听 8000 时，启动器只提示，不替你启动。
+3. IDEA 的 Run 窗口会显示服务日志，前端地址为 `http://127.0.0.1:5173`，后端地址为 `http://127.0.0.1:8080`。点击 Stop 会停止这次启动的两个进程树，不会关闭已有的 Agent、MySQL 或 Docker。
+
+也可以在仓库根目录运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run.ps1`，用 Ctrl+C 停止；加 `-CheckOnly` 只检查启动条件。启动器不安装前端依赖或修改 `.env`；首次使用 Maven Wrapper 时 Maven 可能需要下载其发行包及构建依赖。
+
+也可分别使用新的终端手动运行：
 
 ### Spring Boot 后端
 
@@ -238,25 +246,29 @@ if (-not (Test-Path -LiteralPath ".env")) {
 }
 ```
 
-填写数据库配置后启动：
+填写数据库配置，并对已有项目表结构手工执行一次 [聊天资料迁移 SQL](backend/db/manual/001_chat_message_sources.sql)。它只增加可空的 `sources_json` 列，旧消息保留；启动脚本不会执行迁移。完成后启动：
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-后端默认监听 `http://localhost:8080`。当前聊天服务调用的 Agent 地址为 `http://127.0.0.1:8000/api/chat`。
+一键启动时后端绑定到 `http://127.0.0.1:8080`。当前聊天服务调用的 Agent 地址为 `http://127.0.0.1:8000/api/chat`。
 
 ### Vue 前端
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-访问 Vite 在终端显示的地址。当前前端请求的业务后端地址为 `http://localhost:8080`。
+访问 Vite 在终端显示的地址。当前前端请求的业务后端地址为 `http://127.0.0.1:8080`。
 
-这些是代码中的启动入口，不代表新版视觉流程已经完成全栈联调。
+### 工作台验收
+
+- 登录后选 **查条款**，发送组合焊接工艺问题；右侧最多显示三项真实检索片段。旧会话没有保存过资料时，显示空态。右栏资料不是对答案的逐句核验。
+- 选 **读图表**，发送图 B.4.1 的问题；只有 Agent 实际召回且接受核验的指定原图才出现，可点击放大。若视觉资产不在当前 `agent/ingestion/output`，可在 **Agent** 的 `.env` 中将 `WORKBENCH_VISUAL_OUTPUT_DIR` 指向现有 OCR 的 `output` 目录（该目录下应能找到文档目录及对应的 `assets.json`）。不用复制原 PDF，此版只开放该测试图，不提供整个目录浏览。
+- 刷新页面并重新打开会话，确认回答和资料仍在；停止 Agent 后，发送新问题应提示失败，可在恢复后重试。不要将当前本机工作台直接暴露到公网。
 
 ## 数据与安全
 

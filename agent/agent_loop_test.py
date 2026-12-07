@@ -19,6 +19,8 @@ from vision.visual_evidence import (
 from ingestion.ragflow_importer import (
     derive_api_base_url,
 )
+from workbench_sources import build_sources
+from workbench_visual import get_visual_store, router as workbench_router
 # ==========================================
 # 0. 唤醒真正的大脑 (这里以 DeepSeek 为例)
 # 如果用的是其他的，改一下 base_url 和 api_key 即可
@@ -141,6 +143,7 @@ class AgentState(TypedDict):
     sub_questions: List[str]  # 复杂问题拆出的 2～5 个子问题
     sub_evidences: List[SubEvidence] # 保存每个子问题及其独立检索结果，避免覆盖
     retrieved_chunks: List[str] # retrieve_node 单次检索返回的原始 chunk 文本列表
+    retrieval_failed: bool  # 网络/服务故障与正常空结果分开报告
     # 从实际召回的视觉目录 chunk 中提取出的图片请求
     visual_requests: List[
         VisualRequest
@@ -341,6 +344,7 @@ def retrieve_node(state: AgentState):
             # 这里的document不是谋一份pdf文档，而是本次检索得到的参考资料文字
             # 拼接后的字符串，方便质检、生成节点直接放进 prompt
             "documents": real_doc,
+            "retrieval_failed": False,
             # 文字列表，保留每块资料的边界，方便去重、记录和评测
             "retrieved_chunks": (
                 chunk_texts
@@ -366,6 +370,7 @@ def retrieve_node(state: AgentState):
             "documents": (
                 "未能连接到知识库。"
             ),
+            "retrieval_failed": True,
             "retrieved_chunks": [],
             "visual_requests": [],
             "ragflow_session_id": (
@@ -377,6 +382,7 @@ def retrieve_node(state: AgentState):
 # 依次检索子问题
 # ==========================================
 def retrieve_subquestions_node(state: AgentState):
+    successful_retrievals = 0
     # 取出拆解节点生成的所有子问题
     sub_questions = state.get("sub_questions", [])
 
@@ -469,6 +475,8 @@ def retrieve_subquestions_node(state: AgentState):
             # 直接复用现有的 retrieve_node。
             # result 只代表当前这个子问题的检索结果。
             result = retrieve_node(temporary_state)
+            if not result.get("retrieval_failed"):
+                successful_retrievals += 1
 
             # 当前子问题拼接后的完整检索文本
             current_documents = str(
@@ -542,6 +550,7 @@ def retrieve_subquestions_node(state: AgentState):
     return {
         # 保存每个子问题和它对应的资料
         "sub_evidences": sub_evidences,
+        "retrieval_failed": bool(sub_evidences) and successful_retrievals == 0,
 
         # 保存最后确认过的 RAGFlow session_id
         "ragflow_session_id": current_session_id
@@ -794,6 +803,7 @@ def visual_evidence_node(state: AgentState):
         visual_evidences = (
             verify_visual_requests(
                 visual_requests,
+                asset_store=get_visual_store(),
                 max_requests=2,
             )
         )
@@ -1495,6 +1505,9 @@ def rewrite_node(state: AgentState):
 
 
 def generate_node(state: AgentState):
+    if state.get("retrieval_failed"):
+        return {"answer": ""}
+
     print(
         "[生成工人] 正在呼叫真实的大模型"
         "为您解答..."
@@ -1846,6 +1859,7 @@ class ChatRequest(BaseModel):
 
 # 2. 实例化 FastAPI 应用程序
 api_app = FastAPI(title="大聪明智慧问答 - 企业级 RAG 智能体")
+api_app.include_router(workbench_router)
 
 
 # 3. 开放一个 POST 接口，暴露给外界调用
@@ -1898,6 +1912,10 @@ async def chat_endpoint(request: ChatRequest):
     #启动你的 LangGraph 流水线！（假设你上面的图纸编译后叫 app,也就是上面的工作流）
     try:
         final_state = app.invoke(initial_state)
+        if final_state.get("retrieval_failed"):
+            return {"code": 503, "msg": "暂时无法连接知识库，请稍后重试。", "data": None}
+        if not str(final_state.get("answer") or "").strip():
+            return {"code": 502, "msg": "没有收到有效回答，请稍后重试。", "data": None}
 
         print("[接口层] LangGraph 执行完毕，准备将数据打包返回给前端！")
 
@@ -1907,14 +1925,15 @@ async def chat_endpoint(request: ChatRequest):
             "msg": "success",
             "data": {
                 "answer": final_state["answer"],
-                "session_id": final_state.get("ragflow_session_id", "")
+                "session_id": final_state.get("ragflow_session_id", ""),
+                "sources": build_sources(final_state),
             }
         }
     except Exception as e:
         print(f"[接口层] 发生大崩盘：{e}")
         return {
             "code": 500,
-            "msg": f"AI 大脑短路了: {str(e)}",
+            "msg": "问答服务暂时无法完成请求，请稍后重试。",
             "data": None
         }
 

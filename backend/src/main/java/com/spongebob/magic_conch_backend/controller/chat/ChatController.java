@@ -3,6 +3,7 @@ package com.spongebob.magic_conch_backend.controller.chat;
 import com.spongebob.magic_conch_backend.common.enums.ResultCode;
 import com.spongebob.magic_conch_backend.common.vo.Result;
 import com.spongebob.magic_conch_backend.service.ChatService;
+import com.spongebob.magic_conch_backend.service.impl.chat.ChatServiceImpl.AgentReplyException;
 
 import io.micrometer.common.util.StringUtils;
 
@@ -35,8 +36,9 @@ public class ChatController {
         // 调用服务，把 userId 传进去
             Map<String, Object> resMap = chatService.callAiForOneReply(prompt, sessionId, userId);
             result.setData(resMap);
+        } catch (AgentReplyException e) {
+            result = Result.error(e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
             result = Result.error();
         }
         return result;
