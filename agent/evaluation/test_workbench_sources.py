@@ -24,6 +24,23 @@ class WorkbenchSourcesTest(unittest.TestCase):
         self.assertEqual(len(sources), 3)
         self.assertTrue(all(len(s["excerpt"]) <= 360 for s in sources))
 
+    def test_excerpt_cut_inside_a_formula_rolls_back_to_its_opening_delimiter(self):
+        for formula in ("$x+y$", "$$\nx+y\n$$", r"\(x+y\)", r"\[x+y\]"):
+            with self.subTest(formula=formula):
+                prefix = "证" * 355
+                source = build_sources({"retrieved_chunks": [f"{prefix} {formula} 后文"]})[0]
+                self.assertEqual(source["excerpt"], prefix + "…")
+
+    def test_excerpt_retains_formula_that_closes_just_before_the_cut(self):
+        prefix = "证" * 353
+        source = build_sources({"retrieved_chunks": [f"{prefix} $$x$$剩余正文"]})[0]
+        self.assertEqual(source["excerpt"], f"{prefix} $$x$$…")
+
+    def test_excerpt_does_not_trim_prose_with_an_unmatched_or_escaped_dollar(self):
+        prefix = r"The fee is $5 and \$10 is an escaped literal. "
+        source = build_sources({"retrieved_chunks": [prefix + "证" * 600]})[0]
+        self.assertEqual(source["excerpt"], prefix + "证" * (359 - len(prefix)) + "…")
+
     def test_only_accepted_allowlisted_visual_is_linked(self):
         asset = "slt548-2025-siliconflow-v1::page-0058-visual-01"
         visual = {"asset_ref": asset, "accepted": True, "source": {"standard_no": "SL/T 548-2025", "page_number": 58, "figure_or_table_no": "B.4.1"}}

@@ -102,7 +102,7 @@
               <span v-if="source.clause">条款 {{ source.clause }}</span>
               <span v-if="source.pdfPage">PDF 第 {{ source.pdfPage }} 页</span>
             </p>
-            <p v-if="source.excerpt && !source.assetRef" class="excerpt">{{ source.excerpt }}</p>
+            <div v-if="source.excerpt && !source.assetRef" class="excerpt" v-html="renderMathExcerpt(source.excerpt)"></div>
             <el-image v-if="source.assetRef" class="source-image" :src="visualUrl(source.assetRef)" :preview-src-list="[visualUrl(source.assetRef)]"
                       alt="检索到的规范原图，点击放大" fit="contain" preview-teleported>
               <template #error><span class="image-unavailable">原图暂不可用，请核对原 PDF。</span></template>
@@ -120,20 +120,17 @@ import { computed, nextTick, onMounted, reactive, ref, shallowRef } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Close, Delete, Menu, Plus, Promotion } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import MarkdownIt from 'markdown-it'
-import mathjax3 from 'markdown-it-mathjax3'
 import { get } from '@/utils/request'
 import { API, BASE_URL } from '@/api/config'
 import { useUserStore } from '@/store/user'
 import { applyReply, createSessionListGate, normalizeSources, startReply } from './workbench.js'
+import { renderMarkdown, renderMathExcerpt } from './workbenchMath.js'
 
 const examples = [
   { label: '查条款', teaser: '组合焊接工艺评定后的限制', question: '同一条焊缝用两种或两种以上焊接方法完成并通过组合焊接工艺评定后，生产中能否只采用其中一种或几种方法？需要满足什么限制？' },
   { label: '读图表', teaser: '图 B.4.1 的测线和测点', question: '根据图B.4.1及B.4.1～B.4.2，测线I至V分别对应哪种测点法，各测点位于相对水深的什么位置？' },
   { label: '对比两份标准', teaser: '涂装开工条件和时间间隔', question: 'SL 105-2007与SL/T 432-2024对涂装开工环境和表面预处理至涂装的最长间隔有何共同点与差异？' },
 ]
-const md = new MarkdownIt({ html: false, breaks: true }).use(mathjax3).disable('image')
-const renderMarkdown = value => md.render(typeof value === 'string' ? value : '')
 const user = useUserStore()
 const historyList = ref([])
 const historyError = ref(false)

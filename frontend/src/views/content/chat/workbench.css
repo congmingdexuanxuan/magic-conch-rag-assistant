@@ -187,6 +187,8 @@
 .source h3 { margin: 0 0 5px; font-weight: 750; font-size: 18px; }
 .source-meta { display: flex; flex-wrap: wrap; gap: 5px 11px; color: var(--muted); font-size: 14px; }
 .excerpt { margin-top: 7px; font-size: 15px; line-height: 1.62; }
+.excerpt :deep(mjx-container[display="true"] > svg) { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.excerpt :deep(.formula-truncated) { display: block; margin-block: 0.45em; color: var(--muted); font-size: 0.92em; }
 .source-image { display: block; margin-top: 10px; width: 100%; min-height: 72px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; }
 .source-image :deep(img) { max-height: 290px; }
 .open-image { display: inline-block; margin-top: 5px; color: var(--accent); font-size: 14px; text-decoration: underline; }

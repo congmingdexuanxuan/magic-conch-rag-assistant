@@ -10,11 +10,36 @@ MAX_SOURCES = 3
 _HEADER = re.compile(r"【(标准|来源文件|PDF页码|条款)】([^\r\n]*)\s*")
 _PAGE = re.compile(r"[1-9][0-9]*(?:-[1-9][0-9]*)?")
 _VISUAL_TITLE = re.compile(r"^【视觉标题】([^\r\n]*)", re.MULTILINE)
+_MATH_END = {"$": "$", "$$": "$$", r"\(": r"\)", r"\[": r"\]"}
+# Consume backslash escapes as a unit so an escaped dollar is not a delimiter.
+_MATH_TOKEN = re.compile(r"\\[()\[\]]|\\.|(?<!\$)\${1,2}(?!\$)")
 
 
 def _compact(value, limit):
     clean = " ".join(str(value or "").split())
     return clean if len(clean) <= limit else clean[:limit - 1] + "…"
+
+
+def _text_excerpt(value, limit=360):
+    clean = " ".join(value.split())
+    if len(clean) <= limit:
+        return clean
+
+    cut = limit - 1
+    opening = None
+    for token in _MATH_TOKEN.finditer(clean):
+        delimiter = token.group()
+        if opening is not None:
+            if delimiter == _MATH_END[opening.group()]:
+                if token.end() > cut:
+                    return clean[:opening.start()].rstrip() + "…"
+                opening = None
+        elif token.start() >= cut:
+            break
+        elif delimiter in _MATH_END:
+            opening = token
+
+    return clean[:cut] + "…"
 
 
 def _page(value):
@@ -40,7 +65,7 @@ def _text_source(chunk):
         "standardCode": _compact(fields.get("标准"), 80),
         "pdfPage": _page(fields.get("PDF页码")),
         "clause": "" if clause == "未识别" else _compact(clause, 80),
-        "excerpt": _compact(chunk[pos:], 360),
+        "excerpt": _text_excerpt(chunk[pos:]),
     }
 
 
