@@ -91,3 +91,30 @@ test('a currency amount does not eat the following emphasis or formula', () => {
   assert.ok(html.includes('<strong>Price is $5</strong>'))
   assert.match(html, /<mi>x<\/mi>/)
 })
+
+test('a clipped OCR table keeps finished rows, merged cells, and formulas', () => {
+  const excerpt = String.raw`表 E.0.2 <table><tr><th colspan="2">检测项目</th></tr><tr><td rowspan="3">数据</td><td>\(x^2\)<br>采集</td></tr><tr><td>未完整的句子…`
+  const html = renderMathExcerpt(excerpt)
+  assert.match(html, /<table\b/)
+  assert.match(html, /<th colspan="2">检测项目<\/th>/)
+  assert.match(html, /<td rowspan="3">数据<\/td>/)
+  assert.match(html, /<mjx-container\b/)
+  assert.match(html, /<br>采集/)
+  assert.equal((html.match(/<tr>/g) ?? []).length, 2)
+  assert.doesNotMatch(html, /未完整的句子/)
+  assert.match(html, /部分内容已截断，请查阅原文/)
+})
+
+test('a complete table is rendered without enabling arbitrary HTML', () => {
+  const html = renderMathExcerpt('<table class="discard"><tr><td title="discard">甲 &amp; 乙 <b>文字</b></td></tr></table> 后记')
+  assert.match(html, /<td>甲 &amp; 乙 &lt;b&gt;文字&lt;\/b&gt;<\/td>/)
+  assert.match(html, /后记/)
+  assert.doesNotMatch(html, /discard|部分内容已截断/)
+})
+
+test('no row is fabricated when the excerpt ends before the first row finishes', () => {
+  const html = renderMathExcerpt('表标题 <table><tr><td>只有一半…')
+  assert.match(html, /表标题/)
+  assert.match(html, /部分内容已截断，请查阅原文/)
+  assert.doesNotMatch(html, /<table\b|只有一半/)
+})
