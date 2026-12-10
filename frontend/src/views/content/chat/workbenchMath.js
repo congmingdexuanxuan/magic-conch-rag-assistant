@@ -136,7 +136,7 @@ md.core.ruler.after('text_join', 'bare_workbench_math', state => {
 
 export const renderMarkdown = value => md.render(asText(value))
 
-export function renderMathExcerpt(value) {
+function renderExcerptText(value) {
   const text = asText(value)
   const endsWithEllipsis = /(?:…|\.{3})\s*$/.test(text)
   let html = ''
@@ -168,4 +168,95 @@ export function renderMathExcerpt(value) {
       '<span class="formula-truncated">此处公式在摘录中被截断，请查阅原文。</span>'
   }
   return html + escape(text.slice(from))
+}
+
+
+// Rebuild only table structure. OCR attributes and cell text are never inserted as raw HTML.
+const sourceTags = /<!--[\s\S]*?-->|<(\/?)([a-z][\w:-]*)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^'"<>])*)>/gi
+const tableNotice = '<span class="table-truncated">部分内容已截断，请查阅原文。</span>'
+
+function cellSpans(attributes) {
+  let spans = ''
+  const seen = new Set()
+  const pairs = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g
+  for (const [, key, double, single, bare] of attributes.matchAll(pairs)) {
+    const name = key.toLowerCase()
+    const value = double ?? single ?? bare
+    if ((name === 'rowspan' || name === 'colspan') && !seen.has(name) &&
+        /^[1-9]\d?$/.test(value ?? '')) {
+      spans += ' ' + name + '="' + value + '"'
+      seen.add(name)
+    }
+  }
+  return spans
+}
+
+function renderTableCell(text) {
+  let html = ''
+  let from = 0
+  const renderText = part => renderExcerptText(part.replace(/&(?:#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi,
+    entity => md.utils.unescapeAll(entity)))
+  for (const tag of text.matchAll(sourceTags)) {
+    if (tag[1] === '' && tag[2]?.toLowerCase() === 'br') {
+      html += renderText(text.slice(from, tag.index)) + '<br>'
+      from = tag.index + tag[0].length
+    }
+  }
+  return html + renderText(text.slice(from))
+}
+
+export function renderMathExcerpt(value) {
+  const text = asText(value)
+  let html = ''
+  let from = 0
+  let table = null
+  let row = null
+  let cell = null
+
+  const flushTable = () => table.rows.length
+    ? '<div class="source-table"><table><tbody>' + table.rows.join('') + '</tbody></table></div>'
+    : ''
+
+  for (const tag of text.matchAll(sourceTags)) {
+    const [, closing, name, attributes] = tag
+    const key = name?.toLowerCase()
+    const end = tag.index + tag[0].length
+
+    if (!table) {
+      if (key === 'table' && !closing) {
+        html += renderExcerptText(text.slice(from, tag.index))
+        table = { rows: [], incomplete: false }
+      }
+      continue
+    }
+    if (key === 'table') {
+      if (!closing) return html + flushTable() + tableNotice
+      html += flushTable() + (row || table.incomplete ? tableNotice : '')
+      from = end
+      table = row = cell = null
+    } else if (key === 'tr') {
+      if (closing) {
+        if (row?.length && !cell) table.rows.push('<tr>' + row.join('') + '</tr>')
+        else table.incomplete = true
+        row = cell = null
+      } else {
+        if (row) table.incomplete = true
+        row = []
+        cell = null
+      }
+    } else if ((key === 'td' || key === 'th') && row) {
+      if (closing && cell?.key === key) {
+        row.push('<' + key + cell.spans + '>' + renderTableCell(text.slice(cell.start, tag.index)) + '</' + key + '>')
+        cell = null
+      } else if (!closing && !cell) {
+        cell = { key, spans: cellSpans(attributes), start: end }
+      } else {
+        // A malformed cell makes the whole row unreliable.
+        table.incomplete = true
+        row = cell = null
+      }
+    }
+  }
+
+  return table ? html + flushTable() + tableNotice : html + renderExcerptText(text.slice(from))
 }
